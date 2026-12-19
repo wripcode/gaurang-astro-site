@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "publishedSite": {
+    "hosting": {
+      "provider": "cloudflare-workers",
+      "accountId": "b0b3636cbf822e1df6535b78fc15aa98",
+      "project": "gaurang-pro"
+    },
+    "source": "manual",
+    "url": "https://gaurang.pro"
+  },
+  "defaultTarget": "all",
+  "githubAccount": "wripcode",
+  "hosting": {
+    "provider": "cloudflare-workers",
+    "accountId": "b0b3636cbf822e1df6535b78fc15aa98",
+    "project": "gaurang-pro"
+  },
+  "buildScript": "build",
+  "beforePublish": [],
+  "afterPublish": []
+}
