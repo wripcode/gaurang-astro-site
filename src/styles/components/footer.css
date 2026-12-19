@@ -65,6 +65,10 @@
   color: var(--text-primary);
 }
 
+.footer-col--links a[aria-current="page"] {
+  color: var(--accent);
+}
+
 .footer-col--links .footer-link-accent {
   color: var(--accent);
 }

@@ -6,3 +6,9 @@ export const nav = [
   { label: "Writing", href: "/writing/" },
   { label: "Contact", href: "/contact/" },
 ] as const;
+
+/** Secondary links shown in the site footer. */
+export const footerNav = [
+  { label: "Components", href: "/components/" },
+  { label: "Style guide", href: "/style-guide/" },
+] as const;

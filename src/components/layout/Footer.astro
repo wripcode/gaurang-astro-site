@@ -1,6 +1,15 @@
 ---
 import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import { footerNav } from "@/data/nav";
 import { site } from "@/data/site";
+import { isActivePath } from "@/lib/format";
+
+const current = Astro.url.pathname;
+const internalLinks = footerNav.map((item) => ({
+  label: item.label,
+  href: item.href,
+  ariaCurrent: isActivePath(current, item.href) ? ("page" as const) : undefined,
+}));
 ---
 
 <BlueprintRow
@@ -13,17 +22,43 @@ import { site } from "@/data/site";
   marks={["tr"]}
 >
   <div class="footer-col footer-col--identity">
-    <img src="/assets/gv-logo.svg" alt="" class="footer-logo" width="32" height="33" aria-hidden="true" />
+    <img
+      src="/assets/gv-logo.svg"
+      alt=""
+      class="footer-logo"
+      width="32"
+      height="33"
+      aria-hidden="true"
+      loading="lazy"
+    />
     <div>
       <p class="footer-name">{site.name}</p>
-      <p class="footer-note">{site.role} &middot; {site.location}</p>
+      <p class="footer-note">
+        {site.role} &middot; {site.location}
+      </p>
     </div>
   </div>
 
   <div class="footer-col footer-col--links">
     <a href={`mailto:${site.email}`}>{site.email}</a>
-    <a href={site.cvUrl} target="_blank" rel="noopener noreferrer">gaurangv.cv</a>
-    <a href={site.githubUrl} target="_blank" rel="noopener noreferrer">github.com/wripcode</a>
-    <a href={site.calUrl} target="_blank" rel="noopener noreferrer" class="footer-link-accent">BOOK A MEETING</a>
+    <a href={site.cvUrl} target="_blank" rel="noopener noreferrer">
+      gaurangv.cv
+    </a>
+    <a href={site.githubUrl} target="_blank" rel="noopener noreferrer">
+      github.com/wripcode
+    </a>
+    {internalLinks.map((item) => (
+      <a href={item.href} data-nav-link aria-current={item.ariaCurrent}>
+        {item.label}
+      </a>
+    ))}
+    <a
+      href={site.calUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="footer-link-accent"
+    >
+      BOOK A MEETING
+    </a>
   </div>
 </BlueprintRow>

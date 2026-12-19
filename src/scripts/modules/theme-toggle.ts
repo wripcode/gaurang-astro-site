@@ -17,7 +17,11 @@ export default function themeToggle(el: HTMLElement) {
     } catch {
       // storage blocked: the choice lasts until the next full page load
     }
-    render();
+    document
+      .querySelectorAll<HTMLElement>('[data-module="theme-toggle"]')
+      .forEach((btn) =>
+        btn.setAttribute("aria-pressed", String(next === "light")),
+      );
   };
 
   render();
