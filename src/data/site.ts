@@ -15,5 +15,6 @@ export const site = {
   calUrl: "https://cal.com/gaurang-vasava/talk",
   cvUrl: "https://gaurangv.cv/",
   githubUrl: "https://github.com/wripcode",
+  linkedinUrl: "https://www.linkedin.com/in/gaurang-vasava/",
   year: 2026,
 } as const;

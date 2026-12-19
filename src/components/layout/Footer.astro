@@ -71,11 +71,16 @@ const exploreLinks = footerExplore.map((item) => ({
           </a>
         </li>
         <li>
+          <a href={site.linkedinUrl} target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+        </li>
+        <li>
           <a href={`mailto:${site.email}`}>Email</a>
         </li>
         <li>
           <a href={site.cvUrl} target="_blank" rel="noopener noreferrer">
-            gaurangv.cv
+            Curriculum Vitae
           </a>
         </li>
         <li>
@@ -91,26 +96,44 @@ const exploreLinks = footerExplore.map((item) => ({
       </ul>
     </div>
 
-    <div class="footer-col footer-col--cube" aria-hidden="true">
-      <svg class="footer-cube-svg" viewBox="0 0 140 120" fill="none">
-        <path
-          d="M70 16L114 41V91L70 116L26 91V41L70 16Z"
-          stroke="var(--border-strong)"
-          stroke-width="1"
-        />
-        <path
-          d="M26 41L70 66L114 41M70 66V116"
-          stroke="var(--border-strong)"
-          stroke-width="1"
-        />
-        <path
-          d="M70 16L70 0M114 41L132 31M26 91L8 101"
-          stroke="var(--border)"
-          stroke-width="1"
-          stroke-dasharray="2 2"
-        />
+    <button
+      type="button"
+      class="footer-col footer-col--cube"
+      aria-label="Back to top"
+      data-module="back-to-top"
+    >
+      <svg
+        class="footer-cube-svg"
+        viewBox="0 0 140 120"
+        fill="none"
+        aria-hidden="true"
+      >
+        <g class="footer-cube-axes">
+          <path d="M70 16L70 0M114 41L132 31M26 91L8 101" />
+        </g>
+        <g class="footer-cube-frame">
+          <path
+            class="footer-cube-fill"
+            d="M70 16L114 41V91L70 116L26 91V41L70 16Z"
+          />
+          <path
+            class="footer-cube-wire"
+            d="M70 16L114 41V91L70 116L26 91V41L70 16Z"
+          />
+          <path class="footer-cube-wire" d="M26 41L70 66L114 41M70 66V116" />
+          <g class="footer-cube-arrow">
+            <path d="M70 84V44" />
+            <path d="M62 52L70 43L78 52" />
+          </g>
+        </g>
       </svg>
-    </div>
+      <span class="footer-top-label">
+        <span class="footer-top-arrow" aria-hidden="true">
+          &#8593;
+        </span>
+        <span>TOP</span>
+      </span>
+    </button>
   </div>
 
   <div class="footer-bottom">
