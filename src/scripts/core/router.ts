@@ -6,6 +6,7 @@
  *  - persistent: header and footer. They use transition:persist, so they mount once.
  *  - page: everything inside <main>. Destroyed before the swap, mounted after it.
  */
+import { swapFunctions } from "astro:transitions/client";
 import { gsap, ScrollTrigger } from "./gsap";
 import { mount, type Mounted } from "./modules";
 import { DUR, motionOK } from "./motion";
@@ -51,10 +52,29 @@ export function initRouter() {
     };
   });
 
-  // 3. After every navigation (and on first load): mount the new page's modules.
+  // 3. Swap only <main> so persisted shell (Navbar/Footer) never moves in the DOM.
+  // Moving nodes via appendChild/replaceWith restarts CSS @keyframes animations.
+  document.addEventListener("astro:before-swap", (event) => {
+    event.swap = () => {
+      const newDoc = event.newDocument;
+      swapFunctions.deselectScripts(newDoc);
+      swapFunctions.swapRootAttributes(newDoc);
+      swapFunctions.swapHeadElements(newDoc);
+
+      const currentMain = document.querySelector<HTMLElement>("main");
+      const nextMain = newDoc.querySelector<HTMLElement>("main");
+      if (currentMain && nextMain) {
+        currentMain.replaceWith(nextMain);
+      } else {
+        swapFunctions.swapBodyElement(newDoc.body, document.body);
+      }
+    };
+  });
+
+  // 4. After every navigation (and on first load): mount the new page's modules.
   document.addEventListener("astro:page-load", mountPage);
 
-  // 4. First load: do not depend on astro:page-load having fired already.
+  // 5. First load: do not depend on astro:page-load having fired already.
   mountPage();
 
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
