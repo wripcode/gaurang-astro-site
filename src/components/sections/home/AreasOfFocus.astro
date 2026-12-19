@@ -1,0 +1,66 @@
+---
+/** Areas of focus band (from sec3.png): split header + 4 detailed leverage cards. */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import BlueprintDiagram from "@/components/ui/BlueprintDiagram.astro";
+import type { FocusAreaItem } from "@/data/home";
+
+interface Props {
+  /** Rail index, e.g. "02". */
+  num: string;
+  /** Uppercase accent eyebrow. */
+  eyebrow: string;
+  /** Section heading. */
+  heading: string;
+  /** Right-column intro paragraph. */
+  intro: string;
+  /** Four focus area cards. */
+  items: FocusAreaItem[];
+}
+
+const { num, eyebrow, heading, intro, items = [] } = Astro.props;
+---
+
+<BlueprintRow
+  num={num}
+  label="AREAS OF FOCUS"
+  tick
+  labelledby="focus-areas-heading"
+  contentClass="section-body"
+  module="reveal"
+>
+  <div class="home-focus-head">
+    <div data-reveal>
+      <span class="home-eyebrow-accent">{eyebrow}</span>
+      <h2 id="focus-areas-heading" class="section-title">
+        {heading}
+      </h2>
+    </div>
+    <p class="home-focus-intro" data-reveal>
+      {intro}
+    </p>
+  </div>
+
+  <div class="home-focus-grid">
+    {items.map((item) => (
+      <article class="home-focus-card" data-reveal>
+        <span class="home-focus-num">{item.num}</span>
+        <div class="home-focus-diagram">
+          <BlueprintDiagram variant={item.diagram} />
+        </div>
+        <h3 class="home-card-kicker">{item.title}</h3>
+        <p class="home-card-copy">{item.description}</p>
+        <div class="home-focus-why">
+          <span class="home-focus-why-label">Why it matters:</span>
+          <p class="home-card-copy">{item.why}</p>
+        </div>
+        <div class="home-focus-foot">
+          <span class="home-focus-ex-label">EXAMPLES</span>
+          <p class="home-focus-examples">{item.examples}</p>
+          <span class="home-focus-plus" aria-hidden="true">
+            +
+          </span>
+        </div>
+      </article>
+    ))}
+  </div>
+</BlueprintRow>

@@ -12,3 +12,14 @@ export const footerNav = [
   { label: "Components", href: "/components/" },
   { label: "Style guide", href: "/style-guide/" },
 ] as const;
+
+/** Footer explore column links (existing site routes). */
+export const footerExplore = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about/" },
+  { label: "Lab", href: "/lab/" },
+  { label: "Writing", href: "/writing/" },
+  { label: "Contact", href: "/contact/" },
+  { label: "Components", href: "/components/" },
+  { label: "Style guide", href: "/style-guide/" },
+] as const;

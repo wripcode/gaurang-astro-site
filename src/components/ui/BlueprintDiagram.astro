@@ -1,0 +1,373 @@
+---
+/**
+ * Isometric architectural wireframe diagrams for the homepage sections.
+ * All strokes and fills reference CSS custom properties for dark and light mode parity.
+ */
+import type { DiagramVariant } from "@/data/home";
+
+interface Props {
+  /** Diagram variant to render. */
+  variant: DiagramVariant;
+}
+
+const { variant } = Astro.props;
+---
+
+{variant === "hero-system" && (
+  <svg
+    class="bp-diagram bp-diagram--hero"
+    viewBox="0 0 440 340"
+    fill="none"
+    aria-hidden="true"
+  >
+    {/* Base isometric grid */}
+    <g stroke="var(--border-strong)" stroke-width="1" opacity="0.65">
+      <path d="M220 74L380 166L220 258L60 166L220 74Z" />
+      <path d="M100 143L260 235M140 120L300 212M180 97L340 189" />
+      <path d="M340 143L180 235M300 120L140 212M260 97L100 189" />
+    </g>
+    {/* Back/outer wireframe cubes */}
+    <g stroke="var(--text-secondary)" stroke-width="1.15" opacity="0.72">
+      <path d="M220 42L272 72V132L220 162L168 132V72L220 42Z" />
+      <path d="M168 72L220 102L272 72M220 102V162" />
+      <path d="M168 132L220 162V222L168 252L116 222V162L168 132Z" />
+      <path d="M116 162L168 192L220 162M168 192V252" />
+      <path d="M272 132L324 162V222L272 252L220 222V162L272 132Z" />
+      <path d="M220 162L272 192L324 162M272 192V252" />
+    </g>
+    {/* Highlighted core cube */}
+    <g stroke="var(--accent)" stroke-width="1.6">
+      <path
+        d="M220 122L254 142V182L220 202L186 182V142L220 122Z"
+        fill="var(--bg)"
+        fill-opacity="0.75"
+      />
+      <path d="M186 142L220 162L254 142M220 162V202" />
+    </g>
+    {/* Callout leader lines + nodes */}
+    <g stroke="var(--border-strong)" stroke-width="1">
+      <path d="M140 62H180L198 84" />
+      <path d="M300 62H260L242 84" />
+      <path d="M132 270H168L190 242" />
+      <path d="M308 270H272L250 242" />
+    </g>
+    <rect
+      x="136"
+      y="59"
+      width="6"
+      height="6"
+      fill="var(--bg)"
+      stroke="var(--text-secondary)"
+      stroke-width="1"
+    />
+    <rect
+      x="298"
+      y="59"
+      width="6"
+      height="6"
+      fill="var(--bg)"
+      stroke="var(--text-secondary)"
+      stroke-width="1"
+    />
+    <rect
+      x="128"
+      y="267"
+      width="6"
+      height="6"
+      fill="var(--bg)"
+      stroke="var(--text-secondary)"
+      stroke-width="1"
+    />
+    <rect
+      x="306"
+      y="267"
+      width="6"
+      height="6"
+      fill="var(--bg)"
+      stroke="var(--text-secondary)"
+      stroke-width="1"
+    />
+  </svg>
+)}
+
+{variant === "focus-platforms" && (
+  <svg
+    class="bp-diagram bp-diagram--card"
+    viewBox="0 0 180 120"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M90 16L142 42L90 68L38 42L90 16Z"
+      stroke="var(--text-secondary)"
+      stroke-width="1.2"
+    />
+    <path
+      d="M90 38L142 64L90 90L38 64L90 38Z"
+      stroke="var(--accent)"
+      stroke-width="1.5"
+    />
+    <path
+      d="M90 60L142 86L90 112L38 86L90 60Z"
+      stroke="var(--border-strong)"
+      stroke-width="1.2"
+    />
+  </svg>
+)}
+
+{variant === "focus-automation" && (
+  <svg
+    class="bp-diagram bp-diagram--card"
+    viewBox="0 0 180 120"
+    fill="none"
+    aria-hidden="true"
+  >
+    <g stroke="var(--text-secondary)" stroke-width="1.2">
+      <path d="M90 14L108 24V44L90 54L72 44V24L90 14Z" />
+      <path d="M72 24L90 34L108 24M90 34V54" />
+      <path d="M46 66L64 76V96L46 106L28 96V76L46 66Z" />
+      <path d="M28 76L46 86L64 76M46 86V106" />
+      <path d="M134 66L152 76V96L134 106L116 96V76L134 66Z" />
+      <path d="M116 76L134 86L152 76M134 86V106" />
+    </g>
+    <path
+      d="M90 54V72M90 72L64 86M90 72L116 86"
+      stroke="var(--accent)"
+      stroke-width="1.5"
+    />
+    <circle cx="90" cy="72" r="3" fill="var(--accent)" />
+  </svg>
+)}
+
+{variant === "focus-infra" && (
+  <svg
+    class="bp-diagram bp-diagram--card"
+    viewBox="0 0 180 120"
+    fill="none"
+    aria-hidden="true"
+  >
+    <g stroke="var(--border-strong)" stroke-width="1.1">
+      <path d="M90 14L126 34V74L90 94L54 74V34L90 14Z" />
+      <path d="M54 34L90 54L126 34M90 54V94" />
+      <path d="M72 24L108 44V84M108 24L72 44V84" />
+    </g>
+    <g stroke="var(--accent)" stroke-width="1.5">
+      <path
+        d="M90 38L108 48V68L90 78L72 68V48L90 38Z"
+        fill="var(--bg)"
+        fill-opacity="0.7"
+      />
+      <path d="M72 48L90 58L108 48M90 58V78" />
+    </g>
+  </svg>
+)}
+
+{variant === "focus-strategy" && (
+  <svg
+    class="bp-diagram bp-diagram--card"
+    viewBox="0 0 180 120"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M90 14L130 37V83L90 106L50 83V37L90 14Z"
+      stroke="var(--border-strong)"
+      stroke-width="1.15"
+    />
+    <circle
+      cx="90"
+      cy="60"
+      r="24"
+      stroke="var(--text-secondary)"
+      stroke-width="1.1"
+      opacity="0.65"
+    />
+    <path
+      d="M90 14V106M50 37L130 83M130 37L50 83"
+      stroke="var(--border-strong)"
+      stroke-width="1"
+    />
+    <g stroke="var(--accent)" stroke-width="1.5">
+      <path d="M90 40L108 50V70L90 80L72 70V50L90 40Z" />
+      <path d="M72 50L90 60L108 50M90 60V80" />
+    </g>
+  </svg>
+)}
+
+{variant === "step-discover" && (
+  <svg
+    class="bp-diagram bp-diagram--step"
+    viewBox="0 0 120 110"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M60 18L94 38V78L60 98L26 78V38L60 18Z"
+      stroke="var(--text-secondary)"
+      stroke-width="1.25"
+    />
+    <path
+      d="M26 38L60 58L94 38M60 58V98"
+      stroke="var(--text-secondary)"
+      stroke-width="1.25"
+    />
+    <circle
+      cx="60"
+      cy="58"
+      r="10"
+      stroke="var(--accent)"
+      stroke-width="1.4"
+      stroke-dasharray="2 2"
+    />
+  </svg>
+)}
+
+{variant === "step-design" && (
+  <svg
+    class="bp-diagram bp-diagram--step"
+    viewBox="0 0 120 110"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M60 18L88 34V66L60 82L32 66V34L60 18Z"
+      stroke="var(--text-secondary)"
+      stroke-width="1.2"
+    />
+    <path
+      d="M32 34L60 50L88 34M60 50V82"
+      stroke="var(--text-secondary)"
+      stroke-width="1.2"
+    />
+    <path
+      d="M60 36L78 46V66L60 76L42 66V46L60 36Z"
+      stroke="var(--accent)"
+      stroke-width="1.5"
+      fill="var(--bg)"
+      fill-opacity="0.7"
+    />
+    <path
+      d="M42 46L60 56L78 46M60 56V76"
+      stroke="var(--accent)"
+      stroke-width="1.5"
+    />
+  </svg>
+)}
+
+{variant === "step-engineer" && (
+  <svg
+    class="bp-diagram bp-diagram--step"
+    viewBox="0 0 120 110"
+    fill="none"
+    aria-hidden="true"
+  >
+    <g stroke="var(--text-secondary)" stroke-width="1.2">
+      <path d="M60 12L78 22V42L60 52L42 42V22L60 12Z" />
+      <path d="M42 22L60 32L78 22M60 32V52" />
+      <path d="M42 44L60 54V74L42 84L24 74V54L42 44Z" />
+      <path d="M78 44L96 54V74L78 84L60 74V54L78 44Z" />
+    </g>
+    <path
+      d="M60 62L78 72V92L60 102L42 92V72L60 62Z"
+      stroke="var(--accent)"
+      stroke-width="1.5"
+      fill="var(--bg)"
+      fill-opacity="0.75"
+    />
+    <path
+      d="M42 72L60 82L78 72M60 82V102"
+      stroke="var(--accent)"
+      stroke-width="1.5"
+    />
+  </svg>
+)}
+
+{variant === "step-automate" && (
+  <svg
+    class="bp-diagram bp-diagram--step"
+    viewBox="0 0 120 110"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M60 20L96 40L60 60L24 40L60 20Z"
+      stroke="var(--text-secondary)"
+      stroke-width="1.25"
+    />
+    <path
+      d="M60 40L96 60L60 80L24 60L60 40Z"
+      stroke="var(--accent)"
+      stroke-width="1.5"
+    />
+    <path
+      d="M60 60L96 80L60 100L24 80L60 60Z"
+      stroke="var(--border-strong)"
+      stroke-width="1.25"
+    />
+  </svg>
+)}
+
+{variant === "step-evolve" && (
+  <svg
+    class="bp-diagram bp-diagram--step"
+    viewBox="0 0 120 110"
+    fill="none"
+    aria-hidden="true"
+  >
+    <circle
+      cx="60"
+      cy="56"
+      r="34"
+      stroke="var(--border-strong)"
+      stroke-width="1.15"
+      stroke-dasharray="3 3"
+    />
+    <path
+      d="M60 32L80 44V68L60 80L40 68V44L60 32Z"
+      stroke="var(--accent)"
+      stroke-width="1.5"
+    />
+    <path
+      d="M40 44L60 56L80 44M60 56V80"
+      stroke="var(--accent)"
+      stroke-width="1.5"
+    />
+  </svg>
+)}
+
+{variant === "about-orbit" && (
+  <svg
+    class="bp-diagram bp-diagram--about"
+    viewBox="0 0 360 220"
+    fill="none"
+    aria-hidden="true"
+  >
+    <g stroke="var(--border-strong)" stroke-width="1" opacity="0.7">
+      <path d="M160 36L276 102L160 168L44 102L160 36Z" />
+      <path d="M84 80L200 146M120 58L236 124" />
+      <path d="M236 80L120 146M200 58L84 124" />
+    </g>
+    <g stroke="var(--text-secondary)" stroke-width="1.2">
+      <path d="M132 58L174 82V130L132 154L90 130V82L132 58Z" />
+      <path d="M90 82L132 106L174 82M132 106V154" />
+      <path d="M188 94L230 118V166L188 190L146 166V118L188 94Z" />
+      <path d="M146 118L188 142L230 118M188 142V190" />
+    </g>
+    <g stroke="var(--accent)" stroke-width="1.6">
+      <path
+        d="M196 44L234 66V110L196 132L158 110V66L196 44Z"
+        fill="var(--bg)"
+        fill-opacity="0.78"
+      />
+      <path d="M158 66L196 88L234 66M196 88V132" />
+    </g>
+    <g stroke="var(--border-strong)" stroke-width="1">
+      <path d="M234 68H296" />
+      <path d="M234 110H296" />
+      <path d="M230 152H296" />
+    </g>
+    <circle cx="234" cy="68" r="2.5" fill="var(--accent)" />
+    <circle cx="234" cy="110" r="2.5" fill="var(--text-secondary)" />
+    <circle cx="230" cy="152" r="2.5" fill="var(--text-secondary)" />
+  </svg>
+)}

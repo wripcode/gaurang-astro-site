@@ -1,38 +1,124 @@
 ---
-/**
- * EXAMPLE SECTION 1 — a static section.
- * Shows: BlueprintRow with a tall rail (tick), contentClass for custom padding,
- * data-reveal items animated by the "reveal" module, a nested ui component.
- * Copy is placeholder on purpose. Replace the text, keep the structure.
- */
+/** Home hero band (00 HERO): headline, CTAs, isometric system diagram, and motto bar. */
 import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
-import ContactSpecs from "@/components/ui/ContactSpecs.astro";
-import { site } from "@/data/site";
+import BlueprintDiagram from "@/components/ui/BlueprintDiagram.astro";
+
+interface CalloutItem {
+  label: string;
+  note: string;
+  position: "tl" | "tr" | "bl" | "br";
+}
+
+interface Props {
+  /** Rail index, e.g. "00". */
+  num?: string;
+  /** Uppercase eyebrow label. */
+  eyebrow: string;
+  /** First part of the display h1. */
+  titleStart: string;
+  /** Accented part of the display h1. */
+  titleAccent: string;
+  /** Intro paragraph below the h1. */
+  lead: string;
+  /** Primary button label. */
+  primaryLabel: string;
+  /** Primary button target URL. */
+  primaryHref: string;
+  /** True if primary button opens in a new tab. */
+  primaryExternal?: boolean;
+  /** Secondary button label. */
+  secondaryLabel: string;
+  /** Secondary button target URL. */
+  secondaryHref: string;
+  /** Bottom-left motto text. */
+  motto: string;
+  /** Bottom-right link label. */
+  subLabel: string;
+  /** Bottom-right link URL. */
+  subHref: string;
+  /** Callout annotations around the hero diagram. */
+  callouts: readonly CalloutItem[];
+}
+
+const {
+  num = "00",
+  eyebrow,
+  titleStart,
+  titleAccent,
+  lead,
+  primaryLabel,
+  primaryHref,
+  primaryExternal = true,
+  secondaryLabel,
+  secondaryHref,
+  motto,
+  subLabel,
+  subHref,
+  callouts = [],
+} = Astro.props;
 ---
 
 <BlueprintRow
   class="hero"
-  num="00"
-  label="INTRO"
+  num={num}
+  label="HERO"
   tick
   labelledby="hero-heading"
-  contentClass="hero-primary"
+  contentClass="home-hero-cell"
   module="reveal"
 >
-  <div class="hero-main">
-    <div class="hero-eyebrow" data-reveal>
-      <span class="status-indicator" aria-hidden="true"></span>
-      <span class="mono-kicker">{site.role.toUpperCase()} &middot; {site.location.toUpperCase()}</span>
+  <div class="home-hero-grid">
+    <div class="home-hero-copy">
+      <div class="hero-eyebrow" data-reveal>
+        <span class="status-indicator" aria-hidden="true"></span>
+        <span class="mono-kicker">{eyebrow}</span>
+      </div>
+
+      <h1 id="hero-heading" class="hero-title" data-reveal>
+        {titleStart}
+        <br />
+        <span class="hero-title-accent">{titleAccent}</span>
+      </h1>
+
+      <p class="hero-lead" data-reveal>
+        {lead}
+      </p>
+
+      <div class="home-hero-actions" data-reveal>
+        <a
+          class="cta-link"
+          href={primaryHref}
+          target={primaryExternal ? "_blank" : undefined}
+          rel={primaryExternal ? "noopener noreferrer" : undefined}
+        >
+          <span>{primaryLabel}</span>
+          <span aria-hidden="true">&#8594;</span>
+        </a>
+        <a class="btn-outline" href={secondaryHref}>
+          <span>{secondaryLabel}</span>
+          <span aria-hidden="true">&#8594;</span>
+        </a>
+      </div>
     </div>
 
-    <h1 id="hero-heading" class="hero-title" data-reveal>
-      Placeholder headline.<br />
-      <span class="hero-title-accent">Placeholder accent line.</span>
-    </h1>
-
-    <p class="hero-lead" data-reveal>Placeholder lead paragraph one.</p>
-    <p class="hero-lead" data-reveal>Placeholder lead paragraph two.</p>
+    <div class="home-hero-visual" data-reveal>
+      <BlueprintDiagram variant="hero-system" />
+      <ul class="home-callout-list" aria-label="System pillars">
+        {callouts.map((item) => (
+          <li class="home-callout" data-pos={item.position}>
+            <span class="home-callout-title">{item.label}</span>
+            <span class="home-callout-note">{item.note}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   </div>
 
-  <ContactSpecs />
+  <div class="home-hero-bar">
+    <p class="home-hero-motto">{motto}</p>
+    <a class="home-bar-link" href={subHref}>
+      <span>{subLabel}</span>
+      <span aria-hidden="true">&#8594;</span>
+    </a>
+  </div>
 </BlueprintRow>

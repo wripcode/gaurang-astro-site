@@ -1,0 +1,61 @@
+---
+/** Working together band: split intro + 4 collaboration cards. */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import BlueprintIcon from "@/components/ui/BlueprintIcon.astro";
+import type { CollaborationItem } from "@/data/home";
+
+interface Props {
+  /** Rail index, e.g. "05". */
+  num: string;
+  /** Section heading. */
+  heading: string;
+  /** Intro paragraph. */
+  lead: string;
+  /** CTA button label. */
+  ctaLabel: string;
+  /** CTA button href. */
+  ctaHref: string;
+  /** Four collaboration cards. */
+  items: CollaborationItem[];
+}
+
+const { num, heading, lead, ctaLabel, ctaHref, items = [] } = Astro.props;
+---
+
+<BlueprintRow
+  num={num}
+  label="WORKING TOGETHER"
+  tick
+  labelledby="together-heading"
+  contentClass="home-split-cell"
+  module="reveal"
+>
+  <div class="home-split-grid">
+    <div class="home-split-aside">
+      <h2 id="together-heading" class="section-title" data-reveal>
+        {heading}
+      </h2>
+      <p class="home-split-lead" data-reveal>
+        {lead}
+      </p>
+      <div class="home-split-action" data-reveal>
+        <a class="btn-outline" href={ctaHref}>
+          <span>{ctaLabel}</span>
+          <span aria-hidden="true">&#8594;</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="home-grid-4">
+      {items.map((item) => (
+        <article class="home-collab-card" data-reveal>
+          <div class="home-icon-box">
+            <BlueprintIcon name={item.icon} />
+          </div>
+          <h3 class="home-card-kicker">{item.title}</h3>
+          <p class="home-card-copy">{item.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</BlueprintRow>

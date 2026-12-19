@@ -2,29 +2,106 @@
 /** Home. A page only fetches data and lists sections. No markup, no <script>, no <style>. */
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Hero from "@/components/sections/home/Hero.astro";
-import FeaturedLab from "@/components/sections/home/FeaturedLab.astro";
-import EntryListSection from "@/components/sections/shared/EntryListSection.astro";
-import Cta from "@/components/sections/shared/Cta.astro";
-import { getLab, getWriting } from "@/lib/content";
-import { labItem, writingItem } from "@/lib/entry";
-import { site } from "@/data/site";
-
-const lab = await getLab();
-const featured = lab.filter((e) => e.data.featured);
-const featuredItems = (featured.length ? featured : lab).slice(0, 3).map(labItem);
-const latestWriting = (await getWriting()).slice(0, 3).map(writingItem);
+import Principles from "@/components/sections/home/Principles.astro";
+import AreasOfFocus from "@/components/sections/home/AreasOfFocus.astro";
+import Domains from "@/components/sections/home/Domains.astro";
+import Practice from "@/components/sections/home/Practice.astro";
+import WorkingTogether from "@/components/sections/home/WorkingTogether.astro";
+import AboutPreview from "@/components/sections/home/AboutPreview.astro";
+import FinalCta from "@/components/sections/home/FinalCta.astro";
+import {
+  aboutPreviewData,
+  domainsData,
+  finalCtaData,
+  focusAreasData,
+  heroData,
+  practiceData,
+  principlesData,
+  workingTogetherData,
+} from "@/data/home";
 ---
 
 <BaseLayout>
-  <Hero />
-  <FeaturedLab num="01" items={featuredItems} />
-  <EntryListSection
-    num="02"
-    label="WRITING"
-    heading="Latest writing"
-    headingId="latest-writing-heading"
-    sub="NEWEST FIRST"
-    items={latestWriting}
+  <Hero
+    num="00"
+    eyebrow={heroData.eyebrow}
+    titleStart={heroData.titleStart}
+    titleAccent={heroData.titleAccent}
+    lead={heroData.lead}
+    primaryLabel={heroData.primaryCta.label}
+    primaryHref={heroData.primaryCta.href}
+    primaryExternal={heroData.primaryCta.external}
+    secondaryLabel={heroData.secondaryCta.label}
+    secondaryHref={heroData.secondaryCta.href}
+    motto={heroData.motto}
+    subLabel={heroData.subLink.label}
+    subHref={heroData.subLink.href}
+    callouts={heroData.callouts}
   />
-  <Cta num="03" heading="Placeholder closing line." linkLabel="Book a call" href={site.calUrl} external />
+  <Principles
+    num="01"
+    heading={principlesData.heading}
+    items={principlesData.items}
+  />
+  <AreasOfFocus
+    num="02"
+    eyebrow={focusAreasData.eyebrow}
+    heading={focusAreasData.heading}
+    intro={focusAreasData.intro}
+    items={focusAreasData.items}
+  />
+  <Domains
+    num="03"
+    heading={domainsData.heading}
+    subLabel={domainsData.subLink.label}
+    subHref={domainsData.subLink.href}
+    footerHint={domainsData.footerHint}
+    items={domainsData.items}
+  />
+  <Practice
+    num="04"
+    headingStart={practiceData.headingStart}
+    headingAccent={practiceData.headingAccent}
+    lead={practiceData.lead}
+    ctaLabel={practiceData.cta.label}
+    ctaHref={practiceData.cta.href}
+    steps={practiceData.steps}
+    pipeline={practiceData.pipeline}
+  />
+  <WorkingTogether
+    num="05"
+    heading={workingTogetherData.heading}
+    lead={workingTogetherData.lead}
+    ctaLabel={workingTogetherData.cta.label}
+    ctaHref={workingTogetherData.cta.href}
+    items={workingTogetherData.items}
+  />
+  <AboutPreview
+    num="06"
+    heading={aboutPreviewData.heading}
+    bio={aboutPreviewData.bio}
+    ctaLabel={aboutPreviewData.cta.label}
+    ctaHref={aboutPreviewData.cta.href}
+    bottomLabel={aboutPreviewData.bottomLink.label}
+    bottomHref={aboutPreviewData.bottomLink.href}
+    highlights={aboutPreviewData.highlights}
+    diagramLabels={aboutPreviewData.diagramLabels}
+  />
+  <FinalCta
+    num="07"
+    heading={finalCtaData.heading}
+    lead={finalCtaData.lead}
+    primaryIcon={finalCtaData.primaryCard.icon}
+    primaryTitle={finalCtaData.primaryCard.title}
+    primaryNote={finalCtaData.primaryCard.note}
+    primaryActionLabel={finalCtaData.primaryCard.actionLabel}
+    primaryHref={finalCtaData.primaryCard.href}
+    primaryExternal={finalCtaData.primaryCard.external}
+    secondaryIcon={finalCtaData.secondaryCard.icon}
+    secondaryTitle={finalCtaData.secondaryCard.title}
+    secondaryNote={finalCtaData.secondaryCard.note}
+    secondaryActionLabel={finalCtaData.secondaryCard.actionLabel}
+    secondaryHref={finalCtaData.secondaryCard.href}
+    secondaryExternal={finalCtaData.secondaryCard.external}
+  />
 </BaseLayout>

@@ -1,0 +1,125 @@
+---
+/** Final CTA band: conversation prompt + dual action cards separated by OR. */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import BlueprintIcon from "@/components/ui/BlueprintIcon.astro";
+import type { BlueprintIconName } from "@/data/home";
+
+interface Props {
+  /** Rail index, e.g. "07". */
+  num: string;
+  /** Section heading. */
+  heading: string;
+  /** Supporting line under the heading. */
+  lead: string;
+  /** Primary action card icon. */
+  primaryIcon: BlueprintIconName;
+  /** Primary action card title. */
+  primaryTitle: string;
+  /** Primary action card description. */
+  primaryNote: string;
+  /** Primary action button text. */
+  primaryActionLabel: string;
+  /** Primary action button URL. */
+  primaryHref: string;
+  /** True if primary link opens in a new tab. */
+  primaryExternal?: boolean;
+  /** Secondary action card icon. */
+  secondaryIcon: BlueprintIconName;
+  /** Secondary action card title. */
+  secondaryTitle: string;
+  /** Secondary action card description. */
+  secondaryNote: string;
+  /** Secondary action button text. */
+  secondaryActionLabel: string;
+  /** Secondary action button URL. */
+  secondaryHref: string;
+  /** True if secondary link opens in a new tab. */
+  secondaryExternal?: boolean;
+}
+
+const {
+  num,
+  heading,
+  lead,
+  primaryIcon,
+  primaryTitle,
+  primaryNote,
+  primaryActionLabel,
+  primaryHref,
+  primaryExternal = true,
+  secondaryIcon,
+  secondaryTitle,
+  secondaryNote,
+  secondaryActionLabel,
+  secondaryHref,
+  secondaryExternal = false,
+} = Astro.props;
+---
+
+<BlueprintRow
+  num={num}
+  label="FINAL CTA"
+  tick
+  labelledby="final-cta-heading"
+  contentClass="home-split-cell"
+  module="reveal"
+>
+  <div class="home-split-grid">
+    <div class="home-split-aside">
+      <h2 id="final-cta-heading" class="section-title" data-reveal>
+        {heading}
+      </h2>
+      <p class="home-split-lead" data-reveal>
+        {lead}
+      </p>
+    </div>
+
+    <div class="home-cta-grid">
+      <div class="home-cta-card" data-reveal>
+        <div class="home-cta-top">
+          <div class="home-icon-box">
+            <BlueprintIcon name={primaryIcon} />
+          </div>
+          <div>
+            <h3 class="home-card-kicker">{primaryTitle}</h3>
+            <p class="home-card-copy">{primaryNote}</p>
+          </div>
+        </div>
+        <a
+          class="cta-link home-cta-btn"
+          href={primaryHref}
+          target={primaryExternal ? "_blank" : undefined}
+          rel={primaryExternal ? "noopener noreferrer" : undefined}
+        >
+          <span>{primaryActionLabel}</span>
+          <span aria-hidden="true">&#8594;</span>
+        </a>
+      </div>
+
+      <div class="home-cta-or" aria-hidden="true">
+        <span>OR</span>
+      </div>
+
+      <div class="home-cta-card" data-reveal>
+        <div class="home-cta-top">
+          <div class="home-icon-box">
+            <BlueprintIcon name={secondaryIcon} />
+          </div>
+          <div>
+            <h3 class="home-card-kicker">{secondaryTitle}</h3>
+            <p class="home-card-copy">{secondaryNote}</p>
+          </div>
+        </div>
+        <a
+          class="btn-outline home-cta-btn"
+          href={secondaryHref}
+          target={secondaryExternal ? "_blank" : undefined}
+          rel={secondaryExternal ? "noopener noreferrer" : undefined}
+        >
+          <span>{secondaryActionLabel}</span>
+          <span aria-hidden="true">&#8594;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</BlueprintRow>

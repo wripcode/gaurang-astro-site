@@ -1,0 +1,357 @@
+---
+/** Crisp 1.5px architectural wireframe icon. Uses CSS tokens so it adapts to dark and light themes. */
+import type { BlueprintIconName } from "@/data/home";
+
+interface Props {
+  /** Which wireframe icon to render. */
+  name: BlueprintIconName;
+}
+
+const { name } = Astro.props;
+---
+
+{name === "cube" && (
+  <svg class="bp-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <path
+      d="M16 4L27 10V22L16 28L5 22V10L16 4Z"
+      stroke="currentColor"
+      stroke-width="1.35"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M5 10L16 16L27 10M16 16V28"
+      stroke="currentColor"
+      stroke-width="1.35"
+      stroke-linejoin="round"
+    />
+  </svg>
+)}
+
+{name === "grid" && (
+  <svg class="bp-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect
+      x="5"
+      y="5"
+      width="9"
+      height="9"
+      stroke="currentColor"
+      stroke-width="1.35"
+    />
+    <rect
+      x="18"
+      y="5"
+      width="9"
+      height="9"
+      stroke="currentColor"
+      stroke-width="1.35"
+    />
+    <rect
+      x="5"
+      y="18"
+      width="9"
+      height="9"
+      stroke="currentColor"
+      stroke-width="1.35"
+    />
+    <rect
+      x="18"
+      y="18"
+      width="9"
+      height="9"
+      stroke="currentColor"
+      stroke-width="1.35"
+    />
+  </svg>
+)}
+
+{name === "ownership" && (
+  <svg class="bp-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <circle cx="16" cy="9" r="3.5" stroke="currentColor" stroke-width="1.35" />
+    <path
+      d="M16 13L26 18V25L16 29L6 25V18L16 13Z"
+      stroke="currentColor"
+      stroke-width="1.35"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M6 18L16 22.5L26 18M16 22.5V29"
+      stroke="currentColor"
+      stroke-width="1.35"
+    />
+  </svg>
+)}
+
+{name === "layers-cube" && (
+  <svg class="bp-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <path
+      d="M16 4L22 7.5V14.5L16 18L10 14.5V7.5L16 4Z"
+      stroke="currentColor"
+      stroke-width="1.35"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M10 14.5L16 18L22 14.5"
+      stroke="currentColor"
+      stroke-width="1.35"
+    />
+    <path
+      d="M10 15L16 18.5V25.5L10 29L4 25.5V18.5L10 15Z"
+      stroke="currentColor"
+      stroke-width="1.35"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M22 15L28 18.5V25.5L22 29L16 25.5V18.5L22 15Z"
+      stroke="currentColor"
+      stroke-width="1.35"
+      stroke-linejoin="round"
+    />
+  </svg>
+)}
+
+{name === "precision" && (
+  <svg class="bp-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <circle cx="16" cy="16" r="9.5" stroke="currentColor" stroke-width="1.35" />
+    <circle cx="16" cy="16" r="3" stroke="currentColor" stroke-width="1.35" />
+    <path
+      d="M16 3V9M16 23V29M3 16H9M23 16H29"
+      stroke="currentColor"
+      stroke-width="1.35"
+    />
+  </svg>
+)}
+
+{name === "web-layers" && (
+  <svg class="bp-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <path
+      d="M16 5L27 11L16 17L5 11L16 5Z"
+      stroke="currentColor"
+      stroke-width="1.35"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M5 16.5L16 22.5L27 16.5"
+      stroke="currentColor"
+      stroke-width="1.35"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M5 22L16 28L27 22"
+      stroke="currentColor"
+      stroke-width="1.35"
+      stroke-linejoin="round"
+    />
+  </svg>
+)}
+
+{name === "code-window" && (
+  <svg class="bp-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect
+      x="4"
+      y="6"
+      width="24"
+      height="20"
+      stroke="currentColor"
+      stroke-width="1.35"
+    />
+    <path d="M4 11H28" stroke="currentColor" stroke-width="1.35" />
+    <path
+      d="M12 16L9 19L12 22M20 16L23 19L20 22M17 15L15 23"
+      stroke="currentColor"
+      stroke-width="1.35"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+)}
+
+{name === "ai-cluster" && (
+  <svg class="bp-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <path
+      d="M16 4L22 7.5V14.5L16 18L10 14.5V7.5L16 4Z"
+      stroke="currentColor"
+      stroke-width="1.35"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M10 15L16 18.5V25.5L10 29L4 25.5V18.5L10 15Z"
+      stroke="currentColor"
+      stroke-width="1.35"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M22 15L28 18.5V25.5L22 29L16 25.5V18.5L22 15Z"
+      stroke="currentColor"
+      stroke-width="1.35"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M16 11V18M10 22L16 18.5L22 22"
+      stroke="currentColor"
+      stroke-width="1.2"
+    />
+  </svg>
+)}
+
+{name === "database" && (
+  <svg class="bp-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <ellipse
+      cx="16"
+      cy="8.5"
+      rx="9.5"
+      ry="3.5"
+      stroke="currentColor"
+      stroke-width="1.35"
+    />
+    <path
+      d="M6.5 8.5V23.5C6.5 25.4 10.75 27 16 27C21.25 27 25.5 25.4 25.5 23.5V8.5"
+      stroke="currentColor"
+      stroke-width="1.35"
+    />
+    <path
+      d="M6.5 16C6.5 17.9 10.75 19.5 16 19.5C21.25 19.5 25.5 17.9 25.5 16"
+      stroke="currentColor"
+      stroke-width="1.35"
+    />
+  </svg>
+)}
+
+{name === "shield-check" && (
+  <svg class="bp-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <path
+      d="M16 4L26 8V15.5C26 21.5 21.7 26.2 16 28C10.3 26.2 6 21.5 6 15.5V8L16 4Z"
+      stroke="currentColor"
+      stroke-width="1.35"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M11.5 16L14.5 19L20.5 13"
+      stroke="currentColor"
+      stroke-width="1.35"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+)}
+
+{name === "users" && (
+  <svg class="bp-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <circle cx="12" cy="11" r="4" stroke="currentColor" stroke-width="1.35" />
+    <path
+      d="M4.5 26C4.5 21.6 7.8 18.5 12 18.5C16.2 18.5 19.5 21.6 19.5 26"
+      stroke="currentColor"
+      stroke-width="1.35"
+    />
+    <circle cx="22" cy="12" r="3" stroke="currentColor" stroke-width="1.35" />
+    <path
+      d="M21 18.5C24.5 18.9 27.5 21.7 27.5 25.5"
+      stroke="currentColor"
+      stroke-width="1.35"
+    />
+  </svg>
+)}
+
+{name === "chat" && (
+  <svg class="bp-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <path
+      d="M5 7H27V21H13L7 26V21H5V7Z"
+      stroke="currentColor"
+      stroke-width="1.35"
+      stroke-linejoin="round"
+    />
+    <path d="M11 12H21M11 16H17" stroke="currentColor" stroke-width="1.35" />
+  </svg>
+)}
+
+{name === "blocks" && (
+  <svg class="bp-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <path
+      d="M16 4L22 7.5V14.5L16 18L10 14.5V7.5L16 4Z"
+      stroke="currentColor"
+      stroke-width="1.35"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M10 15L16 18.5V25.5L10 29L4 25.5V18.5L10 15Z"
+      stroke="currentColor"
+      stroke-width="1.35"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M22 15L28 18.5V25.5L22 29L16 25.5V18.5L22 15Z"
+      stroke="currentColor"
+      stroke-width="1.35"
+      stroke-linejoin="round"
+    />
+  </svg>
+)}
+
+{name === "calendar" && (
+  <svg class="bp-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect
+      x="5"
+      y="7"
+      width="22"
+      height="20"
+      stroke="currentColor"
+      stroke-width="1.35"
+    />
+    <path
+      d="M5 13H27M11 4V9M21 4V9"
+      stroke="currentColor"
+      stroke-width="1.35"
+    />
+    <rect x="10" y="17" width="3" height="3" fill="var(--accent)" />
+    <rect
+      x="15"
+      y="17"
+      width="3"
+      height="3"
+      fill="currentColor"
+      opacity="0.45"
+    />
+    <rect
+      x="20"
+      y="17"
+      width="3"
+      height="3"
+      fill="currentColor"
+      opacity="0.45"
+    />
+  </svg>
+)}
+
+{name === "mail" && (
+  <svg class="bp-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect
+      x="4"
+      y="7"
+      width="24"
+      height="18"
+      stroke="currentColor"
+      stroke-width="1.35"
+    />
+    <path
+      d="M4 8L16 18L28 8"
+      stroke="currentColor"
+      stroke-width="1.35"
+      stroke-linejoin="round"
+    />
+  </svg>
+)}
+
+{name === "pin" && (
+  <svg
+    class="bp-icon bp-icon--sm"
+    viewBox="0 0 24 24"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M12 21C12 21 18 14.8 18 10C18 6.7 15.3 4 12 4C8.7 4 6 6.7 6 10C6 14.8 12 21 12 21Z"
+      stroke="currentColor"
+      stroke-width="1.4"
+    />
+    <circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.4" />
+  </svg>
+)}

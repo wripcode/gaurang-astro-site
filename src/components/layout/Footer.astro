@@ -1,11 +1,12 @@
 ---
 import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
-import { footerNav } from "@/data/nav";
+import BlueprintIcon from "@/components/ui/BlueprintIcon.astro";
+import { footerExplore } from "@/data/nav";
 import { site } from "@/data/site";
 import { isActivePath } from "@/lib/format";
 
 const current = Astro.url.pathname;
-const internalLinks = footerNav.map((item) => ({
+const exploreLinks = footerExplore.map((item) => ({
   label: item.label,
   href: item.href,
   ariaCurrent: isActivePath(current, item.href) ? ("page" as const) : undefined,
@@ -16,49 +17,110 @@ const internalLinks = footerNav.map((item) => ({
   as="footer"
   class="site-footer"
   railClass="rail-cell--footer"
-  contentClass="footer-grid"
+  contentClass="footer-shell"
   num="EOF"
   label={String(site.year)}
   marks={["tr"]}
 >
-  <div class="footer-col footer-col--identity">
-    <img
-      src="/assets/gv-logo.svg"
-      alt=""
-      class="footer-logo"
-      width="32"
-      height="33"
-      aria-hidden="true"
-      loading="lazy"
-    />
-    <div>
-      <p class="footer-name">{site.name}</p>
-      <p class="footer-note">
-        {site.role} &middot; {site.location}
+  <div class="footer-grid">
+    <div class="footer-col footer-col--identity">
+      <div class="footer-brand">
+        <img
+          src="/assets/gv-logo.svg"
+          alt=""
+          class="footer-logo"
+          width="32"
+          height="33"
+          aria-hidden="true"
+          loading="lazy"
+        />
+        <div>
+          <p class="footer-name">{site.name}</p>
+          <p class="footer-role">{site.role}</p>
+        </div>
+      </div>
+      <p class="footer-bio">
+        I engineer durable digital systems that give teams true ownership of
+        their technology.
       </p>
+      <p class="footer-location">
+        <BlueprintIcon name="pin" />
+        <span>{site.location}</span>
+      </p>
+    </div>
+
+    <div class="footer-col footer-col--nav">
+      <span class="footer-col-heading">EXPLORE</span>
+      <ul class="footer-nav-list">
+        {exploreLinks.map((item) => (
+          <li>
+            <a href={item.href} data-nav-link aria-current={item.ariaCurrent}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="footer-col footer-col--nav">
+      <span class="footer-col-heading">LET&rsquo;S CONNECT</span>
+      <ul class="footer-nav-list">
+        <li>
+          <a href={site.githubUrl} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${site.email}`}>Email</a>
+        </li>
+        <li>
+          <a href={site.cvUrl} target="_blank" rel="noopener noreferrer">
+            gaurangv.cv
+          </a>
+        </li>
+        <li>
+          <a
+            href={site.calUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link-accent"
+          >
+            Book a meeting
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-col--cube" aria-hidden="true">
+      <svg class="footer-cube-svg" viewBox="0 0 140 120" fill="none">
+        <path
+          d="M70 16L114 41V91L70 116L26 91V41L70 16Z"
+          stroke="var(--border-strong)"
+          stroke-width="1"
+        />
+        <path
+          d="M26 41L70 66L114 41M70 66V116"
+          stroke="var(--border-strong)"
+          stroke-width="1"
+        />
+        <path
+          d="M70 16L70 0M114 41L132 31M26 91L8 101"
+          stroke="var(--border)"
+          stroke-width="1"
+          stroke-dasharray="2 2"
+        />
+      </svg>
     </div>
   </div>
 
-  <div class="footer-col footer-col--links">
-    <a href={`mailto:${site.email}`}>{site.email}</a>
-    <a href={site.cvUrl} target="_blank" rel="noopener noreferrer">
-      gaurangv.cv
-    </a>
-    <a href={site.githubUrl} target="_blank" rel="noopener noreferrer">
-      github.com/wripcode
-    </a>
-    {internalLinks.map((item) => (
-      <a href={item.href} data-nav-link aria-current={item.ariaCurrent}>
-        {item.label}
-      </a>
-    ))}
-    <a
-      href={site.calUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="footer-link-accent"
-    >
-      BOOK A MEETING
-    </a>
+  <div class="footer-bottom">
+    <p class="footer-copy">
+      &copy; {site.year} {site.name}. All rights reserved.
+    </p>
+    <div class="footer-legal">
+      <a href="#">PRIVACY</a>
+      <span aria-hidden="true">|</span>
+      <a href="#">TERMS</a>
+    </div>
   </div>
 </BlueprintRow>

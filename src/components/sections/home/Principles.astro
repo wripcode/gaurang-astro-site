@@ -1,0 +1,45 @@
+---
+/** Engineering principles band: 5-column bordered cards with isometric icons. */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import BlueprintIcon from "@/components/ui/BlueprintIcon.astro";
+import type { PrincipleItem } from "@/data/home";
+
+interface Props {
+  /** Rail index, e.g. "01". */
+  num: string;
+  /** Section heading. */
+  heading: string;
+  /** Five principle cards. */
+  items: PrincipleItem[];
+}
+
+const { num, heading, items = [] } = Astro.props;
+---
+
+<BlueprintRow
+  num={num}
+  label="ENGINEERING PRINCIPLES"
+  tick
+  labelledby="principles-heading"
+  contentClass="section-body"
+  module="reveal"
+>
+  <div class="section-head">
+    <h2 id="principles-heading" class="section-title" data-reveal>
+      {heading}
+    </h2>
+  </div>
+
+  <div class="home-grid-5">
+    {items.map((item) => (
+      <article class="home-pillar-card" data-reveal>
+        <div class="home-icon-box">
+          <BlueprintIcon name={item.icon} />
+        </div>
+        <h3 class="home-card-kicker">{item.title}</h3>
+        <p class="home-card-copy">{item.description}</p>
+        <span class="home-card-index">{item.num}</span>
+      </article>
+    ))}
+  </div>
+</BlueprintRow>

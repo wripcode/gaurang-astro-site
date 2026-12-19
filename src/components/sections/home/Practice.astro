@@ -1,0 +1,92 @@
+---
+/** Engineering in practice band: split intro + 5-step process & pipeline bar. */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import BlueprintDiagram from "@/components/ui/BlueprintDiagram.astro";
+import type { PracticeStep } from "@/data/home";
+
+interface Props {
+  /** Rail index, e.g. "04". */
+  num: string;
+  /** First part of section heading. */
+  headingStart: string;
+  /** Accented part of section heading. */
+  headingAccent: string;
+  /** Intro paragraph. */
+  lead: string;
+  /** CTA button label. */
+  ctaLabel: string;
+  /** CTA button href. */
+  ctaHref: string;
+  /** Five ordered process steps. */
+  steps: PracticeStep[];
+  /** Pipeline summary labels shown along the bottom bar. */
+  pipeline: string[];
+}
+
+const {
+  num,
+  headingStart,
+  headingAccent,
+  lead,
+  ctaLabel,
+  ctaHref,
+  steps = [],
+  pipeline = [],
+} = Astro.props;
+---
+
+<BlueprintRow
+  num={num}
+  label="ENGINEERING IN PRACTICE"
+  tick
+  labelledby="practice-heading"
+  contentClass="home-split-cell"
+  module="reveal"
+>
+  <div class="home-split-grid">
+    <div class="home-split-aside">
+      <h2 id="practice-heading" class="section-title" data-reveal>
+        {headingStart} <span class="hero-title-accent">{headingAccent}</span>
+      </h2>
+      <p class="home-split-lead" data-reveal>
+        {lead}
+      </p>
+      <div class="home-split-action" data-reveal>
+        <a class="btn-outline" href={ctaHref}>
+          <span>{ctaLabel}</span>
+          <span aria-hidden="true">&#8594;</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="home-practice-main">
+      <ol class="home-practice-steps">
+        {steps.map((step) => (
+          <li class="home-practice-step" data-reveal>
+            <div class="home-step-head">
+              <span class="home-step-num">{step.num}</span>
+              <span class="home-step-label">{step.label}</span>
+            </div>
+            <div class="home-step-diagram">
+              <BlueprintDiagram variant={step.diagram} />
+            </div>
+            <p class="home-card-copy">{step.description}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div class="home-pipeline-bar" aria-label="Delivery pipeline">
+        {pipeline.map((stage, idx) => (
+          <span class="home-pipeline-item">
+            {idx > 0 && (
+              <span class="home-pipeline-arrow" aria-hidden="true">
+                &#8594;
+              </span>
+            )}
+            <span>{stage}</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+</BlueprintRow>

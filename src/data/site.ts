@@ -7,9 +7,10 @@ export const site = {
   domain: "gaurang.pro",
   url: "https://gaurang.pro",
   siteTitle: "Personal Engineering Space",
-  role: "Placeholder role", // TODO: final wording
+  role: "Independent Design Engineer",
   location: "Gujarat, India",
-  description: "Placeholder site description.", // TODO: final wording
+  description:
+    "Independent design engineer building scalable web systems, automation, and AI-powered workflows.",
   email: "hello@gaurang.pro",
   calUrl: "https://cal.com/gaurang-vasava/talk",
   cvUrl: "https://gaurangv.cv/",

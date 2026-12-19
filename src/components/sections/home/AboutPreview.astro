@@ -1,0 +1,97 @@
+---
+/** About preview band: bio + 3 highlight rows + isometric orbit diagram. */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import BlueprintDiagram from "@/components/ui/BlueprintDiagram.astro";
+import BlueprintIcon from "@/components/ui/BlueprintIcon.astro";
+import type { AboutHighlight } from "@/data/home";
+
+interface Props {
+  /** Rail index, e.g. "06". */
+  num: string;
+  /** Section heading. */
+  heading: string;
+  /** Short biography paragraph. */
+  bio: string;
+  /** Primary button label. */
+  ctaLabel: string;
+  /** Primary button href. */
+  ctaHref: string;
+  /** Bottom strip link label. */
+  bottomLabel: string;
+  /** Bottom strip link href. */
+  bottomHref: string;
+  /** Three experience/focus highlights. */
+  highlights: AboutHighlight[];
+  /** Callout labels beside the isometric diagram. */
+  diagramLabels: string[];
+}
+
+const {
+  num,
+  heading,
+  bio,
+  ctaLabel,
+  ctaHref,
+  bottomLabel,
+  bottomHref,
+  highlights = [],
+  diagramLabels = [],
+} = Astro.props;
+---
+
+<BlueprintRow
+  num={num}
+  label="ABOUT ME"
+  tick
+  labelledby="about-preview-heading"
+  contentClass="home-split-cell"
+  module="reveal"
+>
+  <div class="home-split-grid">
+    <div class="home-split-aside">
+      <h2 id="about-preview-heading" class="section-title" data-reveal>
+        {heading}
+      </h2>
+      <p class="home-split-lead" data-reveal>
+        {bio}
+      </p>
+      <div class="home-split-action" data-reveal>
+        <a class="btn-outline" href={ctaHref}>
+          <span>{ctaLabel}</span>
+          <span aria-hidden="true">&#8594;</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="home-about-main">
+      <div class="home-about-panels">
+        <ul class="home-about-highlights">
+          {highlights.map((item) => (
+            <li class="home-highlight-row" data-reveal>
+              <span class="home-highlight-icon">
+                <BlueprintIcon name={item.icon} />
+              </span>
+              <p class="home-card-copy">{item.text}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div class="home-about-visual" data-reveal>
+          <BlueprintDiagram variant="about-orbit" />
+          <ul class="home-about-tags" aria-label="Core values">
+            {diagramLabels.map((label) => (
+              <li class="mono-label">{label}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="home-about-bar">
+        <a class="home-accent-link" href={bottomHref}>
+          <span>{bottomLabel}</span>
+          <span aria-hidden="true">&#8594;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</BlueprintRow>
