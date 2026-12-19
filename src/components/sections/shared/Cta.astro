@@ -1,0 +1,32 @@
+---
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+
+/** Closing band with one big link. */
+interface Props {
+  num: string;
+  heading: string;
+  /** Visible text of the link. */
+  linkLabel: string;
+  href: string;
+  /** true = opens in a new tab. */
+  external?: boolean;
+}
+
+const { num, heading, linkLabel, href, external = false } = Astro.props;
+---
+
+<BlueprintRow num={num} label="NEXT" labelledby="cta-heading" contentClass="section-body" module="reveal">
+  <div class="cta-band">
+    <h2 id="cta-heading" class="section-title" data-reveal>{heading}</h2>
+    <a
+      class="cta-link"
+      href={href}
+      data-reveal
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+    >
+      <span>{linkLabel}</span>
+      <span aria-hidden="true">&#8599;</span>
+    </a>
+  </div>
+</BlueprintRow>

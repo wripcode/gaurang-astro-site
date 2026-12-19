@@ -1,0 +1,21 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/sections/shared/PageIntro.astro";
+import EntryListSection from "@/components/sections/shared/EntryListSection.astro";
+import { getWriting } from "@/lib/content";
+import { writingItem } from "@/lib/entry";
+
+const items = (await getWriting()).map(writingItem);
+---
+
+<BaseLayout title="Writing" description="Placeholder description for the writing index.">
+  <PageIntro label="WRITING" title="Writing" lead="Placeholder: articles, lessons, technical notes." />
+  <EntryListSection
+    num="01"
+    label="ALL"
+    heading="All writing"
+    headingId="writing-list-heading"
+    sub={`${items.length} ENTRIES`}
+    items={items}
+  />
+</BaseLayout>

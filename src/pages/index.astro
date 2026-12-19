@@ -1,0 +1,30 @@
+---
+/** Home. A page only fetches data and lists sections. No markup, no <script>, no <style>. */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Hero from "@/components/sections/home/Hero.astro";
+import FeaturedLab from "@/components/sections/home/FeaturedLab.astro";
+import EntryListSection from "@/components/sections/shared/EntryListSection.astro";
+import Cta from "@/components/sections/shared/Cta.astro";
+import { getLab, getWriting } from "@/lib/content";
+import { labItem, writingItem } from "@/lib/entry";
+import { site } from "@/data/site";
+
+const lab = await getLab();
+const featured = lab.filter((e) => e.data.featured);
+const featuredItems = (featured.length ? featured : lab).slice(0, 3).map(labItem);
+const latestWriting = (await getWriting()).slice(0, 3).map(writingItem);
+---
+
+<BaseLayout>
+  <Hero />
+  <FeaturedLab num="01" items={featuredItems} />
+  <EntryListSection
+    num="02"
+    label="WRITING"
+    heading="Latest writing"
+    headingId="latest-writing-heading"
+    sub="NEWEST FIRST"
+    items={latestWriting}
+  />
+  <Cta num="03" heading="Placeholder closing line." linkLabel="Book a call" href={site.calUrl} external />
+</BaseLayout>

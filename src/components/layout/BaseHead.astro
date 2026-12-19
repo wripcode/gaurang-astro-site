@@ -1,0 +1,53 @@
+---
+import { site } from "@/data/site";
+
+interface Props {
+  /** Page title without the site name. Empty = home page title. */
+  title?: string;
+  description?: string;
+  /** Path under /public, e.g. "/og/default.png". */
+  image?: string;
+  noindex?: boolean;
+  /** "article" for Writing / Lab entries. */
+  type?: "website" | "article";
+}
+
+const {
+  title,
+  description = site.description,
+  image = "/og/default.png",
+  noindex = false,
+  type = "website",
+} = Astro.props;
+
+const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.siteTitle}`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL(image, site.url).href;
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<meta name="author" content={site.name} />
+<meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
+<meta name="theme-color" content="#080808" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
+<link rel="canonical" href={canonical} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<meta property="og:type" content={type} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:site_name" content={site.domain} />
+<meta property="og:image" content={ogImage} />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap"
+  rel="stylesheet"
+/>

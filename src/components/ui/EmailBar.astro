@@ -1,0 +1,15 @@
+---
+/** Email address with a copy button. Behaviour: src/scripts/modules/copy-email.ts */
+import { site } from "@/data/site";
+---
+
+<div class="spec-email-bar" data-module="copy-email" data-email={site.email}>
+  <a class="spec-email-link" href={`mailto:${site.email}`}>{site.email}</a>
+  <button
+    type="button"
+    class="btn-copy"
+    data-copy-trigger
+    aria-label={`Copy email address ${site.email}`}>Copy</button
+  >
+  <span class="sr-only" data-copy-status aria-live="polite"></span>
+</div>

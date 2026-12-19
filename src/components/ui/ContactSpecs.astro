@@ -1,0 +1,26 @@
+---
+/** The 3-up contact grid. Used on the home hero and the contact page. */
+import SpecCell from "@/components/ui/SpecCell.astro";
+import EmailBar from "@/components/ui/EmailBar.astro";
+import { site } from "@/data/site";
+---
+
+<div class="spec-grid" aria-label="Direct links and contact">
+  <SpecCell
+    href={site.cvUrl}
+    external
+    value="Placeholder CV link ↗"
+    label="GAURANGV.CV"
+    note="Placeholder note."
+  />
+  <SpecCell
+    href={site.calUrl}
+    external
+    value="Placeholder booking link ↗"
+    label="CAL.COM"
+    note="Placeholder note."
+  />
+  <SpecCell value="Placeholder email title" label={site.email.toUpperCase()} note="Placeholder note.">
+    <EmailBar />
+  </SpecCell>
+</div>

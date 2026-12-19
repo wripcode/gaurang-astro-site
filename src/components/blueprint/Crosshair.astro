@@ -1,0 +1,9 @@
+---
+/** Registration mark on a grid junction. Parent must be position: relative (.rail-cell already is). */
+interface Props {
+  at: "tr" | "bl" | "br";
+}
+const { at } = Astro.props;
+---
+
+<span class={`crosshair crosshair--${at}`} aria-hidden="true"></span>

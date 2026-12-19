@@ -1,0 +1,29 @@
+---
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import { site } from "@/data/site";
+---
+
+<BlueprintRow
+  as="footer"
+  class="site-footer"
+  railClass="rail-cell--footer"
+  contentClass="footer-grid"
+  num="EOF"
+  label={String(site.year)}
+  marks={["tr"]}
+>
+  <div class="footer-col footer-col--identity">
+    <img src="/assets/gv-logo.svg" alt="" class="footer-logo" width="32" height="33" aria-hidden="true" />
+    <div>
+      <p class="footer-name">{site.name}</p>
+      <p class="footer-note">{site.role} &middot; {site.location}</p>
+    </div>
+  </div>
+
+  <div class="footer-col footer-col--links">
+    <a href={`mailto:${site.email}`}>{site.email}</a>
+    <a href={site.cvUrl} target="_blank" rel="noopener noreferrer">gaurangv.cv</a>
+    <a href={site.githubUrl} target="_blank" rel="noopener noreferrer">github.com/wripcode</a>
+    <a href={site.calUrl} target="_blank" rel="noopener noreferrer" class="footer-link-accent">BOOK A MEETING</a>
+  </div>
+</BlueprintRow>

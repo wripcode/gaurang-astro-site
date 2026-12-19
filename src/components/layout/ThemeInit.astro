@@ -1,0 +1,42 @@
+---
+/**
+ * Runs in <head>, before first paint, so there is no flash of the wrong theme.
+ * It also marks JS as on (html.js) and re-applies both after every ClientRouter swap,
+ * because Astro replaces ALL attributes of <html> with the new page's attributes.
+ * Identical inline scripts run only once, so this is safe in every page's head.
+ */
+---
+
+<script is:inline>
+  (function () {
+    var KEY = "gv-theme";
+    var DEFAULT_THEME = "dark"; // change to a matchMedia check to follow the OS instead
+    var root = document.documentElement;
+
+    function theme() {
+      try {
+        var saved = localStorage.getItem(KEY);
+        if (saved === "light" || saved === "dark") return saved;
+      } catch (e) {}
+      return DEFAULT_THEME;
+    }
+
+    function apply(el) {
+      el.dataset.theme = theme();
+      if (!window.__gvNoJs) el.classList.add("js");
+    }
+
+    apply(root);
+    document.addEventListener("astro:before-swap", function (e) {
+      apply(e.newDocument.documentElement);
+    });
+
+    // Failsafe: if the bundle never starts, show everything that is hidden for animation.
+    setTimeout(function () {
+      if (!window.__gvReady) {
+        window.__gvNoJs = true;
+        root.classList.remove("js");
+      }
+    }, 3000);
+  })();
+</script>

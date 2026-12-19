@@ -1,0 +1,80 @@
+/* Generic section parts: heading line, page intro. Used by every section. */
+
+.section-body {
+  padding: var(--cell-pad-y) var(--cell-pad-x);
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.section-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* Page intro (first row of Lab, Writing, About, Contact) */
+.page-intro {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.875rem, 2vh, 1.5rem);
+}
+
+.page-title {
+  margin: 0;
+  font-size: clamp(2.1rem, min(4.2vw, 6.2vh), 3.85rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.page-lead {
+  margin: 0;
+  max-width: 64ch;
+  font-size: clamp(0.95rem, 1.15vw, 1.0625rem);
+  line-height: 1.52;
+  color: var(--text-secondary);
+}
+
+/* Small chip */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.tag--accent {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

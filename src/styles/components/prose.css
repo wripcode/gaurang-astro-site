@@ -1,0 +1,121 @@
+/* Rendered markdown (entry pages, About, Contact). Wrap the <Content /> output in .prose. */
+
+.prose {
+  max-width: 68ch;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.prose > * + * {
+  margin-top: 1.1em;
+}
+
+.prose h2,
+.prose h3 {
+  margin-top: 2em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.prose h2 {
+  font-size: 1.5rem;
+}
+
+.prose h3 {
+  font-size: 1.2rem;
+}
+
+.prose strong {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.prose a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+.prose a:hover {
+  color: var(--accent);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.3em;
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose code {
+  padding: 1px 6px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  color: var(--text-primary);
+}
+
+.prose pre {
+  padding: 16px 18px;
+  overflow-x: auto;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.prose pre code {
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.prose blockquote {
+  margin-left: 0;
+  padding-left: 18px;
+  border-left: 2px solid var(--accent);
+}
+
+.prose hr {
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+/* Code highlighting. Shiki outputs --shiki-light / --shiki-dark variables (see astro.config.mjs),
+   so the token colours follow the site theme with no inline colours to override. */
+.prose .astro-code span {
+  color: var(--shiki-dark);
+}
+
+:root[data-theme="light"] .prose .astro-code span {
+  color: var(--shiki-light);
+}
+
+/* Entry header meta line (date, status, links) */
+.entry-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.entry-meta-line a {
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--accent);
+}
+
+.entry-meta-line a:hover {
+  color: var(--accent);
+}

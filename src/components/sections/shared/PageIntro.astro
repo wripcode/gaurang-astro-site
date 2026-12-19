@@ -1,0 +1,25 @@
+---
+/** First row of every inner page: the h1 and an optional lead. Extra content goes in the default slot. */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+
+interface Props {
+  /** Rail caps label, e.g. "LAB". */
+  label: string;
+  /** The page h1. */
+  title: string;
+  /** One short paragraph under the h1. */
+  lead?: string;
+  /** Rail index. Default "00". */
+  num?: string;
+}
+
+const { label, title, lead, num = "00" } = Astro.props;
+---
+
+<BlueprintRow num={num} label={label} tick labelledby="page-heading" contentClass="section-body" module="reveal">
+  <div class="page-intro">
+    <h1 id="page-heading" class="page-title" data-reveal>{title}</h1>
+    {lead && <p class="page-lead" data-reveal>{lead}</p>}
+    <slot />
+  </div>
+</BlueprintRow>

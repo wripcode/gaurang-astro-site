@@ -1,0 +1,76 @@
+/*
+ * Design tokens. Every colour, size and duration comes from here.
+ * Stacki's Variables panel reads this file. Rules that declare the same names
+ * (:root and :root[data-theme="light"]) show up as modes, one column each.
+ *
+ * THEMES: dark is the default. The light values below are PLACEHOLDERS.
+ * Replace them when the real palette is ready. Keep every name identical.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* colour: dark (default) */
+  --bg: #080808;
+  --surface: #0e0e0e;
+  --surface-hover: #141414;
+  --text-primary: #f2f0eb;
+  --text-secondary: #929292;
+  --border: #292929;
+  --border-strong: #3d3d3d;
+  --crosshair: #555555;
+  --accent: #fe6a01;
+  --accent-ink: #080808; /* text colour on top of --accent */
+
+  /* type */
+  --font-sans:
+    "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-mono:
+    "Geist Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+
+  /* layout */
+  --max-width: 1320px;
+  --rail-width: 112px;
+  --aside-width: 220px;
+  --shell-pad: clamp(0.75rem, 2.5vw, 2rem);
+  --shell-pad-y: clamp(0.75rem, 1.6vh, 1.25rem);
+  --cell-pad-x: clamp(1.25rem, 3vw, 2.75rem);
+  --cell-pad-y: clamp(1.25rem, 3vh, 2.5rem);
+
+  /* layers */
+  --z-crosshair: 2;
+  --z-header: 30;
+  --z-skip: 100;
+
+  /* motion (mirrored in src/scripts/core/motion.ts) */
+  --ease-swiss: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.28s;
+  --dur-med: 0.42s;
+}
+
+/* PLACEHOLDER light palette. Contrast checked, but the colours are not final. */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f4f1ea;
+  --surface: #ebe7de;
+  --surface-hover: #e2ddd1;
+  --text-primary: #141412;
+  --text-secondary: #5f5b52;
+  --border: #d6d1c4;
+  --border-strong: #bcb6a6;
+  --crosshair: #8d8778;
+  --accent: #b84a00;
+  --accent-ink: #ffffff;
+}
+
+/* Breakpoints (CSS variables cannot be used inside @media):
+   lg 1120px  |  md 820px  |  sm 640px   (mirrored in scripts/core/breakpoints.ts) */
+@media (max-width: 1120px) {
+  :root {
+    --rail-width: 88px;
+    --aside-width: 280px;
+  }
+}

@@ -1,0 +1,31 @@
+---
+/**
+ * One cell of a spec grid. With `href` the whole cell is a link; without it, it is a plain box
+ * and you can put extra content in the default slot (see EmailBar).
+ */
+interface Props {
+  /** Makes the whole cell a link. */
+  href?: string;
+  /** true = opens in a new tab. */
+  external?: boolean;
+  /** Big text. */
+  value: string;
+  /** Small accent caps text. */
+  label: string;
+  /** One-line explanation. */
+  note: string;
+}
+
+const { href, external = false, value, label, note } = Astro.props;
+const Tag = href ? "a" : "div";
+const linkProps = href
+  ? { href, ...(external ? { target: "_blank", rel: "noopener noreferrer" } : {}) }
+  : {};
+---
+
+<Tag class="spec-cell" data-reveal {...linkProps}>
+  <span class="spec-value">{value}</span>
+  <span class="spec-label">{label}</span>
+  <p class="spec-note">{note}</p>
+  <slot />
+</Tag>

@@ -1,0 +1,20 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/sections/shared/PageIntro.astro";
+import EntryBody from "@/components/sections/entry/EntryBody.astro";
+import { getEntry, render } from "astro:content";
+
+// Copy comes from src/content/pages/about.md
+const entry = await getEntry("pages", "about");
+if (!entry) throw new Error('Missing src/content/pages/about.md');
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.description}>
+  <!-- Example of a tag only this page needs. Safe to delete. -->
+  <meta name="gv-example" content="page-specific head tag" slot="head" />
+  <PageIntro label="ABOUT" title={entry.data.title} lead={entry.data.description} />
+  <EntryBody num="01" label="STORY">
+    <Content />
+  </EntryBody>
+</BaseLayout>

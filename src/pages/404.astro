@@ -1,0 +1,10 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/sections/shared/PageIntro.astro";
+import Cta from "@/components/sections/shared/Cta.astro";
+---
+
+<BaseLayout title="Not found" description="This page does not exist." noindex>
+  <PageIntro label="404" title="Page not found." lead="Placeholder: this address does not exist." />
+  <Cta num="01" heading="Go back to the start." linkLabel="Home" href="/" />
+</BaseLayout>

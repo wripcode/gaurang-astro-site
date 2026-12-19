@@ -1,0 +1,56 @@
+---
+/**
+ * EXAMPLE SECTION 2 — a data-driven section.
+ * Shows: props in, loop out. This component NEVER fetches data. The page fetches and passes `items`.
+ * Reused on the home page, /lab/, /writing/ and the "related" list on entry pages.
+ */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import EntryRow from "@/components/ui/EntryRow.astro";
+import type { EntryItem } from "@/lib/entry";
+
+interface Props {
+  /** Rail index, e.g. "02". */
+  num: string;
+  /** Rail caps label, e.g. "WRITING". */
+  label: string;
+  /** Visible h2. */
+  heading: string;
+  /** Unique id of the h2 (used for aria-labelledby). */
+  headingId: string;
+  /** Small mono text on the right of the heading. */
+  sub?: string;
+  items: EntryItem[];
+  /** Shown when `items` is empty. */
+  empty?: string;
+}
+
+const { num, label, heading, headingId, sub, items, empty = "Nothing here yet." } = Astro.props;
+---
+
+<BlueprintRow num={num} label={label} tick labelledby={headingId} contentClass="section-body" module="reveal">
+  <div class="section-head">
+    <h2 id={headingId} class="section-title">{heading}</h2>
+    {sub && <span class="section-sub">{sub}</span>}
+  </div>
+
+  {
+    items.length > 0 ? (
+      <ul class="entry-list">
+        {
+          items.map((item) => (
+            <EntryRow
+              href={item.href}
+              title={item.title}
+              summary={item.summary}
+              date={item.date}
+              tags={item.tags}
+              status={item.status}
+            />
+          ))
+        }
+      </ul>
+    ) : (
+      <p class="entry-empty">{empty}</p>
+    )
+  }
+</BlueprintRow>

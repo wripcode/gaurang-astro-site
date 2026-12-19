@@ -1,0 +1,78 @@
+---
+/**
+ * One horizontal band: a rail cell on the left, a content cell on the right, a hairline below.
+ * EVERY band on EVERY page is a BlueprintRow. Never hand-write .blueprint-row / .rail-cell / .crosshair.
+ */
+import Crosshair from "./Crosshair.astro";
+
+type Mark = "tr" | "bl" | "br";
+
+interface Props {
+  /** Element to render. Use "header" / "footer" for chrome, "section" for page bands. */
+  as?: "section" | "header" | "footer" | "div";
+  /** Extra class on the row. */
+  class?: string;
+  /** Extra class on the rail cell, e.g. "rail-cell--emblem". */
+  railClass?: string;
+  /** Extra class on the content cell, e.g. "section-body". */
+  contentClass?: string;
+  /** Index code in the rail, e.g. "01". */
+  num?: string;
+  /** Short caps label in the rail, e.g. "LAB". */
+  label?: string;
+  /** Show the "+" mark. Only for tall rows. */
+  tick?: boolean;
+  /** Crosshairs on the rail cell. Default: bottom-right only. */
+  marks?: Mark[];
+  /** id of the heading that names this section (accessibility). */
+  labelledby?: string;
+  /** Name for the row when there is no visible heading. */
+  ariaLabel?: string;
+  /** Behaviour from src/scripts/modules, e.g. "reveal". */
+  module?: string;
+}
+
+const {
+  as: Tag = "section",
+  class: className,
+  railClass,
+  contentClass,
+  num,
+  label,
+  tick = false,
+  marks = ["br"],
+  labelledby,
+  ariaLabel,
+  module,
+} = Astro.props;
+
+const hasRailSlot = Astro.slots.has("rail");
+---
+
+<Tag
+  class:list={["blueprint-row", className]}
+  aria-labelledby={labelledby}
+  aria-label={ariaLabel}
+  data-module={module}
+>
+  <div class:list={["rail-cell", railClass]}>
+    {
+      hasRailSlot ? (
+        <slot name="rail" />
+      ) : (
+        (num || label) && (
+          <div class="rail-meta">
+            {num && <span class="rail-num">{num}</span>}
+            {label && <span class="rail-label">{label}</span>}
+          </div>
+        )
+      )
+    }
+    {tick && <span class="rail-tick" aria-hidden="true">+</span>}
+    {marks.map((at) => <Crosshair at={at} />)}
+  </div>
+
+  <div class:list={["content-cell", contentClass]}>
+    <slot />
+  </div>
+</Tag>

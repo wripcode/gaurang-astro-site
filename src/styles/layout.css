@@ -1,0 +1,171 @@
+/* Page shell + the blueprint grid primitives (row, rail, crosshair). */
+
+.page-shell {
+  width: 100%;
+  padding: var(--shell-pad-y) var(--shell-pad);
+}
+
+.site-frame {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  min-height: calc(100vh - (var(--shell-pad-y) * 2));
+  min-height: calc(100dvh - (var(--shell-pad-y) * 2));
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The last row of every page stretches, so the rail line reaches the footer. */
+main > .blueprint-row:last-child {
+  flex: 1;
+}
+
+.blueprint-row {
+  display: grid;
+  grid-template-columns: var(--rail-width) minmax(0, 1fr);
+  border-bottom: 1px solid var(--border);
+}
+
+.rail-cell {
+  position: relative;
+  border-right: 1px solid var(--border);
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.rail-cell--emblem {
+  padding: 10px 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.rail-cell--footer {
+  padding: 16px;
+  justify-content: center;
+}
+
+.rail-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rail-num {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.rail-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+.rail-tick {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1;
+  color: var(--crosshair);
+  align-self: center;
+  margin: auto 0;
+  padding-bottom: 24px;
+  user-select: none;
+}
+
+.crosshair {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  z-index: var(--z-crosshair);
+}
+
+.crosshair::before,
+.crosshair::after {
+  content: "";
+  position: absolute;
+  background-color: var(--crosshair);
+}
+
+.crosshair::before {
+  top: 4px;
+  left: 0;
+  width: 9px;
+  height: 1px;
+}
+
+.crosshair::after {
+  left: 4px;
+  top: 0;
+  width: 1px;
+  height: 9px;
+}
+
+.crosshair--tr {
+  top: -5px;
+  right: -5px;
+}
+
+.crosshair--bl {
+  bottom: -5px;
+  left: -5px;
+}
+
+.crosshair--br {
+  bottom: -5px;
+  right: -5px;
+}
+
+.content-cell {
+  min-width: 0;
+}
+
+@media (max-width: 820px) {
+  .blueprint-row {
+    grid-template-columns: 1fr;
+  }
+
+  .rail-cell {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    flex-direction: row;
+    align-items: center;
+    padding: 12px var(--cell-pad-x);
+  }
+
+  .rail-cell--emblem {
+    justify-content: space-between;
+  }
+
+  .rail-cell--footer {
+    justify-content: flex-start;
+  }
+
+  .rail-meta {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .rail-tick,
+  .crosshair {
+    display: none;
+  }
+}

@@ -1,0 +1,75 @@
+---
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import Crosshair from "@/components/blueprint/Crosshair.astro";
+import ThemeToggle from "@/components/layout/ThemeToggle.astro";
+import { site } from "@/data/site";
+import { nav } from "@/data/nav";
+import { isActivePath } from "@/lib/format";
+
+const current = Astro.url.pathname;
+---
+
+<BlueprintRow
+  as="header"
+  class="topbar"
+  railClass="rail-cell--emblem"
+  contentClass="nav-system-wrap"
+  marks={["tr", "br"]}
+>
+  <Fragment slot="rail">
+    <a href="/" class="emblem-link" aria-label={`${site.name} — Home`}>
+      <img src="/assets/gv-logo.svg" alt="" class="emblem-logo" width="46" height="48" />
+    </a>
+    <span class="emblem-mobile-meta">{site.domain.toUpperCase()} &middot; {site.year}</span>
+  </Fragment>
+
+  <div class="nav-module-bar">
+    <div class="nav-info-group">
+      <div class="nav-mod nav-mod--brand">
+        <span class="brand-name">{site.name.toUpperCase()}</span>
+        <span class="brand-role">{site.domain.toUpperCase()} &middot; {site.siteTitle.toUpperCase()}</span>
+      </div>
+
+      <div class="nav-mod nav-mod--status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-text">SITE IN PROGRESS</span>
+        <span class="signal-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </span>
+      </div>
+
+      <div class="nav-mod nav-mod--time">
+        <span class="mono-label">IST</span>
+        <span class="live-time" data-module="live-clock" data-tz="Asia/Kolkata">GUJARAT, IN</span>
+      </div>
+    </div>
+
+    <div class="nav-action-group">
+      <Crosshair at="bl" />
+      <div class="nav-mod nav-mod--cta">
+        <a class="nav-cta" href={site.calUrl} target="_blank" rel="noopener noreferrer">
+          <span>LET&rsquo;S TALK</span>
+          <span class="nav-cta-arrow" aria-hidden="true">&#8594;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-links-bar">
+    <nav class="nav-links" aria-label="Primary">
+      {
+        nav.map((item) => (
+          <a
+            class="nav-link"
+            href={item.href}
+            data-nav-link
+            aria-current={isActivePath(current, item.href) ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+    <ThemeToggle />
+  </div>
+</BlueprintRow>

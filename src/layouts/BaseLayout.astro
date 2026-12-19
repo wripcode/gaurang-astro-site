@@ -1,0 +1,61 @@
+---
+/**
+ * The one layout. Owns <html>, <head>, the shell, header, <main> and footer.
+ * Pages never write <html> or <head>. Per-page metadata is passed as props.
+ */
+import "@/styles/index.css";
+import { ClientRouter } from "astro:transitions";
+import BaseHead from "@/components/layout/BaseHead.astro";
+import ThemeInit from "@/components/layout/ThemeInit.astro";
+import Navbar from "@/components/layout/Navbar.astro";
+import Footer from "@/components/layout/Footer.astro";
+
+interface Props {
+  /** Page title WITHOUT the site name. Leave empty on the home page. */
+  title?: string;
+  /** Meta description. Falls back to the site description. */
+  description?: string;
+  /** Social share image, a path under /public. */
+  image?: string;
+  /** true = tell search engines to skip this page. */
+  noindex?: boolean;
+  /** "article" for entry pages. */
+  type?: "website" | "article";
+}
+
+const { title, description, image, noindex, type } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" transition:animate="none">
+  <head>
+    <BaseHead title={title} description={description} image={image} noindex={noindex} type={type} />
+    <ThemeInit />
+    <ClientRouter />
+    <!-- Extra tags for ONE page: <script type="application/ld+json" slot="head" ...> -->
+    <slot name="head" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <div class="page-shell">
+      <div class="site-frame">
+        <div transition:persist="site-header">
+          <Navbar />
+        </div>
+
+        <main id="main-content" tabindex="-1">
+          <slot />
+        </main>
+
+        <div transition:persist="site-footer">
+          <Footer />
+        </div>
+      </div>
+    </div>
+
+    <script>
+      import "@/scripts/main";
+    </script>
+  </body>
+</html>

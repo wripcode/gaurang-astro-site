@@ -1,0 +1,14 @@
+/*
+ * Initial hidden state for animated items. Lives in CSS so there is no flash.
+ *
+ * Flow: no JS -> everything visible. JS on (html.js) -> [data-reveal] starts hidden
+ * before first paint; the `reveal` module animates it in. If the bundle never starts,
+ * the failsafe in BaseLayout removes .js after 3s. Reduced motion never hides anything.
+ * Never use clearProps on these tweens: it would bring the hidden state back.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

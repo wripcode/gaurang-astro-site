@@ -1,0 +1,38 @@
+---
+/**
+ * EXAMPLE SECTION 3 — a card grid section.
+ * Shows: a different layout inside the same BlueprintRow, and reusing a ui component (Card)
+ * in a loop. Same rule as the list: data comes in through props.
+ */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import Card from "@/components/ui/Card.astro";
+import type { EntryItem } from "@/lib/entry";
+
+interface Props {
+  num: string;
+  items: EntryItem[];
+}
+
+const { num, items } = Astro.props;
+---
+
+<BlueprintRow num={num} label="LAB" tick labelledby="featured-lab-heading" contentClass="section-body" module="reveal">
+  <div class="section-head">
+    <h2 id="featured-lab-heading" class="section-title">Featured experiments</h2>
+    <a class="section-sub" href="/lab/">All of lab &#8599;</a>
+  </div>
+
+  <div class="card-grid">
+    {
+      items.map((item) => (
+        <Card
+          href={item.href}
+          title={item.title}
+          summary={item.summary}
+          tags={item.tags}
+          badge={item.status}
+        />
+      ))
+    }
+  </div>
+</BlueprintRow>

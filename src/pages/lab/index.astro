@@ -1,0 +1,21 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/sections/shared/PageIntro.astro";
+import EntryListSection from "@/components/sections/shared/EntryListSection.astro";
+import { getLab } from "@/lib/content";
+import { labItem } from "@/lib/entry";
+
+const items = (await getLab()).map(labItem);
+---
+
+<BaseLayout title="Lab" description="Placeholder description for the lab index.">
+  <PageIntro label="LAB" title="Lab" lead="Placeholder: experiments, products, open-source projects." />
+  <EntryListSection
+    num="01"
+    label="ALL"
+    heading="All experiments"
+    headingId="lab-list-heading"
+    sub={`${items.length} ENTRIES`}
+    items={items}
+  />
+</BaseLayout>

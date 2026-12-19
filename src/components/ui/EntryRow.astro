@@ -1,0 +1,33 @@
+---
+import Tag from "@/components/ui/Tag.astro";
+import { formatDate } from "@/lib/format";
+
+/** One row of an entry list: date, title + summary, chips, arrow. */
+interface Props {
+  href: string;
+  title: string;
+  summary: string;
+  date: Date;
+  tags?: string[];
+  status?: string;
+}
+
+const { href, title, summary, date, tags = [], status } = Astro.props;
+---
+
+<li>
+  <a class="entry-row" href={href} data-reveal>
+    <time class="entry-date" datetime={date.toISOString()}>{formatDate(date)}</time>
+    <div>
+      <h3 class="entry-title">{title}</h3>
+      <p class="entry-summary">{summary}</p>
+    </div>
+    <div class="entry-meta">
+      <ul class="tag-list">
+        {status && <li><Tag accent>{status}</Tag></li>}
+        {tags.map((tag) => <li><Tag>{tag}</Tag></li>)}
+      </ul>
+    </div>
+    <span class="entry-arrow" aria-hidden="true">&#8599;</span>
+  </a>
+</li>

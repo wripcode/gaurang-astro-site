@@ -1,0 +1,38 @@
+---
+/**
+ * EXAMPLE SECTION 1 — a static section.
+ * Shows: BlueprintRow with a tall rail (tick), contentClass for custom padding,
+ * data-reveal items animated by the "reveal" module, a nested ui component.
+ * Copy is placeholder on purpose. Replace the text, keep the structure.
+ */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import ContactSpecs from "@/components/ui/ContactSpecs.astro";
+import { site } from "@/data/site";
+---
+
+<BlueprintRow
+  class="hero"
+  num="00"
+  label="INTRO"
+  tick
+  labelledby="hero-heading"
+  contentClass="hero-primary"
+  module="reveal"
+>
+  <div class="hero-main">
+    <div class="hero-eyebrow" data-reveal>
+      <span class="status-indicator" aria-hidden="true"></span>
+      <span class="mono-kicker">{site.role.toUpperCase()} &middot; {site.location.toUpperCase()}</span>
+    </div>
+
+    <h1 id="hero-heading" class="hero-title" data-reveal>
+      Placeholder headline.<br />
+      <span class="hero-title-accent">Placeholder accent line.</span>
+    </h1>
+
+    <p class="hero-lead" data-reveal>Placeholder lead paragraph one.</p>
+    <p class="hero-lead" data-reveal>Placeholder lead paragraph two.</p>
+  </div>
+
+  <ContactSpecs />
+</BlueprintRow>

@@ -1,0 +1,89 @@
+/* Spec grid: 3-up cells with a value, a label and a note. */
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.spec-cell {
+  padding: clamp(14px, 1.8vh, 20px) 18px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background-color var(--dur-med) var(--ease-swiss);
+}
+
+.spec-cell:hover {
+  background-color: var(--surface);
+}
+
+.spec-value {
+  font-size: clamp(1.0625rem, 1.5vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.spec-cell:hover .spec-value {
+  color: var(--accent);
+}
+
+.spec-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+
+.spec-note {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.spec-email-bar {
+  margin-top: 8px;
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+}
+
+.spec-email-link {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  min-height: 34px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease-swiss);
+}
+
+.spec-email-link:hover {
+  color: var(--accent);
+}
+
+.spec-email-bar .btn-copy {
+  min-height: 34px;
+  padding: 0 12px;
+}
+
+@media (max-width: 820px) {
+  .spec-grid {
+    grid-template-columns: 1fr;
+  }
+}
