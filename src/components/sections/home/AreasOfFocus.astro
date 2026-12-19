@@ -1,5 +1,5 @@
 ---
-/** Areas of focus band (from sec3.png): split header + 4 detailed leverage cards. */
+/** Areas of focus band: left heading, right subcopy, 4 equal-height cards below. */
 import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
 import BlueprintDiagram from "@/components/ui/BlueprintDiagram.astro";
 import type { FocusAreaItem } from "@/data/home";
@@ -7,17 +7,17 @@ import type { FocusAreaItem } from "@/data/home";
 interface Props {
   /** Rail index, e.g. "02". */
   num: string;
-  /** Uppercase accent eyebrow. */
-  eyebrow: string;
-  /** Section heading. */
-  heading: string;
+  /** First part of the section heading. */
+  headingStart: string;
+  /** Accented closing words of the heading. */
+  headingAccent: string;
   /** Right-column intro paragraph. */
   intro: string;
   /** Four focus area cards. */
   items: FocusAreaItem[];
 }
 
-const { num, eyebrow, heading, intro, items = [] } = Astro.props;
+const { num, headingStart, headingAccent, intro, items = [] } = Astro.props;
 ---
 
 <BlueprintRow
@@ -28,14 +28,13 @@ const { num, eyebrow, heading, intro, items = [] } = Astro.props;
   contentClass="section-body"
   module="reveal"
 >
-  <div class="home-focus-head">
-    <div data-reveal>
-      <span class="home-eyebrow-accent">{eyebrow}</span>
-      <h2 id="focus-areas-heading" class="section-title">
-        {heading}
-      </h2>
-    </div>
-    <p class="home-focus-intro" data-reveal>
+  <div class="home-sec-head">
+    <h2 id="focus-areas-heading" class="section-title" data-reveal>
+      {headingStart}
+      <br />
+      <span class="hero-title-accent">{headingAccent}</span>
+    </h2>
+    <p class="home-sec-intro" data-reveal>
       {intro}
     </p>
   </div>
@@ -48,17 +47,14 @@ const { num, eyebrow, heading, intro, items = [] } = Astro.props;
           <BlueprintDiagram variant={item.diagram} />
         </div>
         <h3 class="home-card-kicker">{item.title}</h3>
-        <p class="home-card-copy">{item.description}</p>
-        <div class="home-focus-why">
-          <span class="home-focus-why-label">Why it matters:</span>
-          <p class="home-card-copy">{item.why}</p>
-        </div>
+        <p class="home-card-copy home-focus-copy">{item.description}</p>
         <div class="home-focus-foot">
           <span class="home-focus-ex-label">EXAMPLES</span>
-          <p class="home-focus-examples">{item.examples}</p>
-          <span class="home-focus-plus" aria-hidden="true">
-            +
-          </span>
+          <ul class="home-focus-examples">
+            {item.examples.map((example) => (
+              <li class="home-focus-example">{example}</li>
+            ))}
+          </ul>
         </div>
       </article>
     ))}

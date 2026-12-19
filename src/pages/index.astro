@@ -4,17 +4,17 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import Hero from "@/components/sections/home/Hero.astro";
 import Principles from "@/components/sections/home/Principles.astro";
 import AreasOfFocus from "@/components/sections/home/AreasOfFocus.astro";
-import Domains from "@/components/sections/home/Domains.astro";
+import IdeasInPractice from "@/components/sections/home/IdeasInPractice.astro";
 import Practice from "@/components/sections/home/Practice.astro";
 import WorkingTogether from "@/components/sections/home/WorkingTogether.astro";
 import AboutPreview from "@/components/sections/home/AboutPreview.astro";
 import FinalCta from "@/components/sections/home/FinalCta.astro";
 import {
   aboutPreviewData,
-  domainsData,
   finalCtaData,
   focusAreasData,
   heroData,
+  ideasInPracticeData,
   practiceData,
   principlesData,
   workingTogetherData,
@@ -24,10 +24,11 @@ import {
 <BaseLayout>
   <Hero
     num="00"
-    eyebrow={heroData.eyebrow}
     titleStart={heroData.titleStart}
     titleAccent={heroData.titleAccent}
     lead={heroData.lead}
+    leadPrinciplePrompt={heroData.leadPrinciplePrompt}
+    leadPrincipleAccent={heroData.leadPrincipleAccent}
     primaryLabel={heroData.primaryCta.label}
     primaryHref={heroData.primaryCta.href}
     primaryExternal={heroData.primaryCta.external}
@@ -36,27 +37,28 @@ import {
     motto={heroData.motto}
     subLabel={heroData.subLink.label}
     subHref={heroData.subLink.href}
-    callouts={heroData.callouts}
+    defaultCubeState="complexity"
   />
   <Principles
     num="01"
-    heading={principlesData.heading}
+    headingStart={principlesData.headingStart}
+    headingAccent={principlesData.headingAccent}
+    intro={principlesData.intro}
     items={principlesData.items}
   />
   <AreasOfFocus
     num="02"
-    eyebrow={focusAreasData.eyebrow}
-    heading={focusAreasData.heading}
+    headingStart={focusAreasData.headingStart}
+    headingAccent={focusAreasData.headingAccent}
     intro={focusAreasData.intro}
     items={focusAreasData.items}
   />
-  <Domains
+  <IdeasInPractice
     num="03"
-    heading={domainsData.heading}
-    subLabel={domainsData.subLink.label}
-    subHref={domainsData.subLink.href}
-    footerHint={domainsData.footerHint}
-    items={domainsData.items}
+    headingStart={ideasInPracticeData.headingStart}
+    headingAccent={ideasInPracticeData.headingAccent}
+    intro={ideasInPracticeData.intro}
+    items={ideasInPracticeData.items}
   />
   <Practice
     num="04"
@@ -70,7 +72,8 @@ import {
   />
   <WorkingTogether
     num="05"
-    heading={workingTogetherData.heading}
+    headingStart={workingTogetherData.headingStart}
+    headingAccent={workingTogetherData.headingAccent}
     lead={workingTogetherData.lead}
     ctaLabel={workingTogetherData.cta.label}
     ctaHref={workingTogetherData.cta.href}
@@ -78,18 +81,18 @@ import {
   />
   <AboutPreview
     num="06"
-    heading={aboutPreviewData.heading}
+    headingStart={aboutPreviewData.headingStart}
+    headingAccent={aboutPreviewData.headingAccent}
     bio={aboutPreviewData.bio}
     ctaLabel={aboutPreviewData.cta.label}
     ctaHref={aboutPreviewData.cta.href}
-    bottomLabel={aboutPreviewData.bottomLink.label}
-    bottomHref={aboutPreviewData.bottomLink.href}
     highlights={aboutPreviewData.highlights}
     diagramLabels={aboutPreviewData.diagramLabels}
   />
   <FinalCta
     num="07"
-    heading={finalCtaData.heading}
+    headingStart={finalCtaData.headingStart}
+    headingAccent={finalCtaData.headingAccent}
     lead={finalCtaData.lead}
     primaryIcon={finalCtaData.primaryCard.icon}
     primaryTitle={finalCtaData.primaryCard.title}

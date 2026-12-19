@@ -23,7 +23,6 @@ export type BlueprintIconName =
   | "pin";
 
 export type DiagramVariant =
-  | "hero-system"
   | "focus-platforms"
   | "focus-automation"
   | "focus-infra"
@@ -34,6 +33,8 @@ export type DiagramVariant =
   | "step-automate"
   | "step-evolve"
   | "about-orbit";
+
+export type CubeAssemblyState = "clarity" | "complexity";
 
 export interface PrincipleItem {
   num: string;
@@ -47,15 +48,19 @@ export interface FocusAreaItem {
   diagram: DiagramVariant;
   title: string;
   description: string;
-  why: string;
-  examples: string;
+  examples: string[];
 }
 
-export interface DomainItem {
+export interface ToolPracticeItem {
   num: string;
-  icon: BlueprintIconName;
   title: string;
-  description: string;
+  image: string;
+  imageAlt: string;
+  summary: string;
+  why: string;
+  builtOn: string;
+  ctaLabel: string;
+  ctaHref: string;
 }
 
 export interface PracticeStep {
@@ -72,41 +77,28 @@ export interface CollaborationItem {
 }
 
 export interface AboutHighlight {
+  id: "1" | "2" | "3";
   icon: BlueprintIconName;
   text: string;
 }
 
 export const heroData = {
-  eyebrow: site.role.toUpperCase(),
   titleStart: "Engineering clarity through",
   titleAccent: "durable systems.",
-  lead: "I help agencies and founders build scalable web systems, automation, and AI-powered workflows that are maintainable, performant, and built for the long run.",
+  lead: "I help agencies and founders engineer scalable platforms, automation, and digital products that remain easy to understand, maintain, and adapt.",
+  leadPrinciplePrompt: "Every decision is guided by one principle:",
+  leadPrincipleAccent: "Replace unnecessary complexity with lasting clarity.",
   primaryCta: { label: "LET'S TALK", href: site.calUrl, external: true },
   secondaryCta: { label: "EXPLORE WORK", href: "/lab/", external: false },
   motto: "TECHNOLOGY SHOULD CREATE CLARITY, NOT DEPENDENCY.",
   subLink: { label: "ENGINEERED FOR THE LONG RUN", href: "/about/" },
-  callouts: [
-    {
-      label: "STRUCTURE",
-      note: "Built on solid architecture.",
-      position: "tl",
-    },
-    { label: "CLARITY", note: "Remove what isn't necessary.", position: "tr" },
-    {
-      label: "OWNERSHIP",
-      note: "Systems that give you true control.",
-      position: "bl",
-    },
-    {
-      label: "DURABILITY",
-      note: "Designed to evolve for years.",
-      position: "br",
-    },
-  ] as const,
 };
 
 export const principlesData = {
-  heading: "The principles behind everything I build.",
+  headingStart: "The principles behind",
+  headingAccent: "everything I build.",
+  intro:
+    "Five core constraints that guide every system—from early architecture decisions to long-term handoff.",
   items: [
     {
       num: "01",
@@ -146,93 +138,87 @@ export const principlesData = {
 };
 
 export const focusAreasData = {
-  eyebrow: "AREAS OF FOCUS",
-  heading: "Where I Build Leverage",
+  headingStart: "Where I",
+  headingAccent: "Build Leverage",
   intro:
-    "Technology is only part of the equation. The real challenge is creating platforms, workflows, and infrastructure that remain stable and adaptable as businesses, teams, and technology change. These are the areas where I focus my work.",
+    "Technology changes fast. I focus on building the platforms, workflows, and infrastructure that remain reliable, adaptable, and easy to own as things grow.",
   items: [
     {
       num: "01",
       diagram: "focus-platforms",
       title: "WEB PLATFORMS",
       description:
-        "Create digital platforms designed to grow with the business—not become technical debt.",
-      why: "Your platform should become an advantage, not a limitation.",
-      examples: "Webflow · Next.js · React · Headless CMS · API Integrations",
+        "Fast, modular sites and web apps built to scale without turning into messy tech debt.",
+      examples: ["Astro", "Webflow", "Next.js", "Headless CMS", "API Sync"],
     },
     {
       num: "02",
       diagram: "focus-automation",
       title: "AUTOMATION & AI",
       description:
-        "Design workflows that eliminate repetitive work and create leverage through automation and intelligent systems.",
-      why: "Teams should spend more time solving problems—not repeating them.",
-      examples:
-        "Workflow Automation · AI Systems · Local-first AI · Process Integrations",
+        "Reliable workflows and local-first AI that cut busywork and run without babysitting.",
+      examples: ["n8n", "Cloudflare Workers", "Local AI", "MCP", "Webhooks"],
     },
     {
       num: "03",
       diagram: "focus-infra",
       title: "DEVELOPER INFRASTRUCTURE",
       description:
-        "Create the tools that help teams move faster, stay consistent, and scale with confidence.",
-      why: "The strongest teams invest in the systems behind the product—not just the product itself.",
-      examples:
-        "TokenOS · Swiss Knife Flow · Frameworks · SDKs · Internal Tooling",
+        "Internal tools, libraries, and guardrails that help teams ship faster with fewer bugs.",
+      examples: [
+        "TokenOS",
+        "Swiss Knife Flow",
+        "Custom SDKs",
+        "Internal Tools",
+      ],
     },
     {
       num: "04",
       diagram: "focus-strategy",
       title: "SYSTEMS STRATEGY",
-      description: "Solve the right problems before writing more code.",
-      why: "Strong architecture today prevents unnecessary complexity tomorrow.",
-      examples:
-        "Architecture Reviews · Technical Direction · Platform Selection · Scalability Planning",
+      description:
+        "Clear architecture and stack choices made upfront, so you avoid painful rebuilds later.",
+      examples: [
+        "Architecture Audits",
+        "Stack Selection",
+        "Migrations",
+        "Scale Plans",
+      ],
     },
   ] satisfies FocusAreaItem[],
 };
 
-export const domainsData = {
-  heading: "I work across these engineering domains.",
-  subLink: { label: "EXPLORE ALL DOMAINS", href: "#" },
-  footerHint: "SCROLL TO EXPLORE",
+export const ideasInPracticeData = {
+  headingStart: "Where ideas",
+  headingAccent: "become tools.",
+  intro:
+    "Principles only matter if they survive contact with reality. Every product starts with a recurring problem and grows into something that creates leverage beyond a single project.",
   items: [
     {
       num: "01",
-      icon: "web-layers",
-      title: "WEB SYSTEMS",
-      description:
-        "Scalable Webflow, Next.js, and headless systems engineered for performance.",
+      title: "TOKENOS",
+      image: "/assets/tokenos-logo.svg",
+      imageAlt: "TokenOS logo",
+      summary:
+        "A local-first memory layer built to give AI workflows ownership, context, and long-term memory.",
+      why: "AI becomes more useful when it remembers what matters. Rather than repeatedly providing the same context, TokenOS treats memory as infrastructure—not prompt engineering.",
+      builtOn: "Ownership · Leverage · Stewardship",
+      ctaLabel: "EXPLORE TOKENOS",
+      ctaHref: "#",
     },
     {
       num: "02",
-      icon: "code-window",
-      title: "AUTOMATION",
-      description:
-        "Workflow automation that eliminates manual work and reduces errors.",
+      title: "SWISS KNIFE FLOW",
+      image: "/assets/swiss-knife-flow-logo.svg",
+      imageAlt: "Swiss Knife Flow logo",
+      summary:
+        "An open-source toolkit created to eliminate repetitive work inside Webflow.",
+      why: "The same problem shouldn't require the same manual solution every time. Swiss Knife Flow turns recurring workflows into reusable tools.",
+      builtOn: "Clarity · Leverage · Stewardship",
+      ctaLabel: "EXPLORE SWISS KNIFE FLOW",
+      ctaHref: "#",
     },
-    {
-      num: "03",
-      icon: "ai-cluster",
-      title: "AI INTEGRATION",
-      description:
-        "AI-powered features and intelligent workflows that add real value.",
-    },
-    {
-      num: "04",
-      icon: "database",
-      title: "DATA & APIS",
-      description:
-        "Robust APIs, integrations, and data pipelines built for reliability.",
-    },
-    {
-      num: "05",
-      icon: "shield-check",
-      title: "MAINTAINABILITY",
-      description:
-        "Clean architecture and documentation that future-proofs your product.",
-    },
-  ] satisfies DomainItem[],
+  ] satisfies ToolPracticeItem[],
 };
 
 export const practiceData = {
@@ -276,7 +262,8 @@ export const practiceData = {
 };
 
 export const workingTogetherData = {
-  heading: "Built around clarity, communication, and trust.",
+  headingStart: "Built around clarity, communication,",
+  headingAccent: "and trust.",
   lead: "Every project is different. My approach adapts to your needs, your team, and your goals.",
   cta: { label: "WORK TOGETHER", href: "/contact/" },
   items: [
@@ -308,29 +295,37 @@ export const workingTogetherData = {
 };
 
 export const aboutPreviewData = {
-  heading: "Independent by choice. Focused on impact.",
+  headingStart: "Independent by choice.",
+  headingAccent: "Focused on impact.",
   bio: "I'm Gaurang Vasava, an independent design engineer based in India. I help agencies and founders build durable digital systems that give teams true ownership of their technology.",
   cta: { label: "MORE ABOUT ME", href: "/about/" },
-  bottomLink: { label: "LEARN MORE ABOUT MY JOURNEY", href: "/about/" },
   highlights: [
     {
+      id: "1",
       icon: "cube",
-      text: "8+ years of experience in product design, development, and automation.",
+      text: "Started in visual design. Evolved into engineering digital products, platforms, and systems.",
     },
     {
-      icon: "code-window",
-      text: "Specialized in Webflow, AI integration, and scalable system architecture.",
-    },
-    {
+      id: "2",
       icon: "precision",
-      text: "Open-source creator and knowledge sharer. Building in public since day one.",
+      text: "Work across the full stack, connecting design, frontend, APIs, and automation into cohesive systems.",
+    },
+    {
+      id: "3",
+      icon: "code-window",
+      text: "Developing open-source tools like TokenOS and Swiss Knife Flow to solve problems beyond client projects.",
     },
   ] satisfies AboutHighlight[],
-  diagramLabels: ["FOCUS", "CRAFT", "IMPACT"],
+  diagramLabels: [
+    "01 · VISUAL DESIGN → SYSTEMS",
+    "02 · COHESIVE FULL-STACK",
+    "03 · OPEN-SOURCE TOOLS",
+  ],
 };
 
 export const finalCtaData = {
-  heading: "Great systems begin with a great conversation.",
+  headingStart: "Great systems begin with",
+  headingAccent: "a great conversation.",
   lead: "Let's build something that lasts.",
   primaryCard: {
     icon: "calendar" as BlueprintIconName,

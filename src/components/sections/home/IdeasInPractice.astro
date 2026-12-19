@@ -1,0 +1,82 @@
+---
+/** Ideas in practice band: left heading, right subcopy, TokenOS & Swiss Knife Flow cards below. */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import Crosshair from "@/components/blueprint/Crosshair.astro";
+import type { ToolPracticeItem } from "@/data/home";
+
+interface Props {
+  /** Rail index, e.g. "03". */
+  num: string;
+  /** First part of the section heading. */
+  headingStart: string;
+  /** Accented closing words of the heading. */
+  headingAccent: string;
+  /** Right-column intro paragraph. */
+  intro: string;
+  /** Product/tool cards. */
+  items: ToolPracticeItem[];
+}
+
+const { num, headingStart, headingAccent, intro, items = [] } = Astro.props;
+---
+
+<BlueprintRow
+  num={num}
+  label="IDEAS IN PRACTICE"
+  tick
+  labelledby="ideas-practice-heading"
+  contentClass="section-body"
+  module="reveal"
+>
+  <div class="home-sec-head">
+    <h2 id="ideas-practice-heading" class="section-title" data-reveal>
+      {headingStart}
+      <br />
+      <span class="hero-title-accent">{headingAccent}</span>
+    </h2>
+    <p class="home-sec-intro" data-reveal>
+      {intro}
+    </p>
+  </div>
+
+  <div class="home-tools-grid">
+    {items.map((item) => (
+      <article class="home-tool-card" data-reveal>
+        <Crosshair at="tr" />
+        <span class="home-focus-num">{item.num}</span>
+
+        <div class="home-tool-head">
+          <img
+            src={item.image}
+            alt={item.imageAlt}
+            class="home-tool-thumb"
+            width="88"
+            height="88"
+            loading="lazy"
+          />
+          <div class="home-tool-summary">
+            <h3 class="home-card-kicker">{item.title}</h3>
+            <p class="home-card-copy">{item.summary}</p>
+          </div>
+        </div>
+
+        <div class="home-tool-why">
+          <span class="home-tool-why-label">Why it exists:</span>
+          <p class="home-card-copy">{item.why}</p>
+        </div>
+
+        <div class="home-tool-meta">
+          <span class="home-focus-ex-label">BUILT ON</span>
+          <p class="home-tool-built">{item.builtOn}</p>
+        </div>
+
+        <div class="home-tool-foot">
+          <a class="home-accent-link" href={item.ctaHref}>
+            <span aria-hidden="true">&#8594;</span>
+            <span>{item.ctaLabel}</span>
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</BlueprintRow>

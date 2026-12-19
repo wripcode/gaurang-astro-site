@@ -1,25 +1,22 @@
 ---
-/** Home hero band (00 HERO): headline, CTAs, isometric system diagram, and motto bar. */
+/** Home hero band (00 HERO): headline, copy, CTAs, Complexity->Clarity cube assembly, and motto bar. */
 import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
-import BlueprintDiagram from "@/components/ui/BlueprintDiagram.astro";
-
-interface CalloutItem {
-  label: string;
-  note: string;
-  position: "tl" | "tr" | "bl" | "br";
-}
+import HeroCubeAssembly from "@/components/ui/HeroCubeAssembly.astro";
+import type { CubeAssemblyState } from "@/data/home";
 
 interface Props {
   /** Rail index, e.g. "00". */
   num?: string;
-  /** Uppercase eyebrow label. */
-  eyebrow: string;
   /** First part of the display h1. */
   titleStart: string;
   /** Accented part of the display h1. */
   titleAccent: string;
-  /** Intro paragraph below the h1. */
+  /** First paragraph below the h1. */
   lead: string;
+  /** Lead-in line for the guiding principle. */
+  leadPrinciplePrompt: string;
+  /** Highlighted guiding principle statement. */
+  leadPrincipleAccent: string;
   /** Primary button label. */
   primaryLabel: string;
   /** Primary button target URL. */
@@ -36,16 +33,17 @@ interface Props {
   subLabel: string;
   /** Bottom-right link URL. */
   subHref: string;
-  /** Callout annotations around the hero diagram. */
-  callouts: readonly CalloutItem[];
+  /** Default state of the cube assembly. */
+  defaultCubeState?: CubeAssemblyState;
 }
 
 const {
   num = "00",
-  eyebrow,
   titleStart,
   titleAccent,
   lead,
+  leadPrinciplePrompt,
+  leadPrincipleAccent,
   primaryLabel,
   primaryHref,
   primaryExternal = true,
@@ -54,7 +52,7 @@ const {
   motto,
   subLabel,
   subHref,
-  callouts = [],
+  defaultCubeState = "complexity",
 } = Astro.props;
 ---
 
@@ -69,11 +67,6 @@ const {
 >
   <div class="home-hero-grid">
     <div class="home-hero-copy">
-      <div class="hero-eyebrow" data-reveal>
-        <span class="status-indicator" aria-hidden="true"></span>
-        <span class="mono-kicker">{eyebrow}</span>
-      </div>
-
       <h1 id="hero-heading" class="hero-title" data-reveal>
         {titleStart}
         <br />
@@ -83,11 +76,17 @@ const {
       <p class="hero-lead" data-reveal>
         {lead}
       </p>
+      <p class="hero-lead" data-reveal>
+        {leadPrinciplePrompt}
+        <br />
+        <span class="hero-lead-accent">{leadPrincipleAccent}</span>
+      </p>
 
       <div class="home-hero-actions" data-reveal>
         <a
           class="cta-link"
           href={primaryHref}
+          data-hero-primary-cta
           target={primaryExternal ? "_blank" : undefined}
           rel={primaryExternal ? "noopener noreferrer" : undefined}
         >
@@ -101,16 +100,8 @@ const {
       </div>
     </div>
 
-    <div class="home-hero-visual" data-reveal>
-      <BlueprintDiagram variant="hero-system" />
-      <ul class="home-callout-list" aria-label="System pillars">
-        {callouts.map((item) => (
-          <li class="home-callout" data-pos={item.position}>
-            <span class="home-callout-title">{item.label}</span>
-            <span class="home-callout-note">{item.note}</span>
-          </li>
-        ))}
-      </ul>
+    <div class="home-hero-visual" data-hero-visual data-reveal>
+      <HeroCubeAssembly defaultState={defaultCubeState} />
     </div>
   </div>
 

@@ -16,23 +16,32 @@ interface Props {
 const { num, items } = Astro.props;
 ---
 
-<BlueprintRow num={num} label="LAB" tick labelledby="featured-lab-heading" contentClass="section-body" module="reveal">
+<BlueprintRow
+  num={num}
+  label="LAB"
+  tick
+  labelledby="featured-lab-heading"
+  contentClass="section-body"
+  module="reveal"
+>
   <div class="section-head">
-    <h2 id="featured-lab-heading" class="section-title">Featured experiments</h2>
-    <a class="section-sub" href="/lab/">All of lab &#8599;</a>
+    <h2 id="featured-lab-heading" class="section-title">
+      Featured experiments
+    </h2>
+    <a class="section-sub" href="/lab/">
+      All of lab &#8599;
+    </a>
   </div>
 
   <div class="card-grid">
-    {
-      items.map((item) => (
-        <Card
-          href={item.href}
-          title={item.title}
-          summary={item.summary}
-          tags={item.tags}
-          badge={item.status}
-        />
-      ))
-    }
+    {items.map((item) => (
+      <Card
+        href={item.href}
+        title={item.title}
+        summary={item.summary}
+        tags={item.tags}
+        badge={item.status}
+      />
+    ))}
   </div>
 </BlueprintRow>

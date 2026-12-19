@@ -13,116 +13,50 @@ interface Props {
 const { variant } = Astro.props;
 ---
 
-{variant === "hero-system" && (
-  <svg
-    class="bp-diagram bp-diagram--hero"
-    viewBox="0 0 440 340"
-    fill="none"
-    aria-hidden="true"
-  >
-    {/* Base isometric grid */}
-    <g stroke="var(--border-strong)" stroke-width="1" opacity="0.65">
-      <path d="M220 74L380 166L220 258L60 166L220 74Z" />
-      <path d="M100 143L260 235M140 120L300 212M180 97L340 189" />
-      <path d="M340 143L180 235M300 120L140 212M260 97L100 189" />
-    </g>
-    {/* Back/outer wireframe cubes */}
-    <g stroke="var(--text-secondary)" stroke-width="1.15" opacity="0.72">
-      <path d="M220 42L272 72V132L220 162L168 132V72L220 42Z" />
-      <path d="M168 72L220 102L272 72M220 102V162" />
-      <path d="M168 132L220 162V222L168 252L116 222V162L168 132Z" />
-      <path d="M116 162L168 192L220 162M168 192V252" />
-      <path d="M272 132L324 162V222L272 252L220 222V162L272 132Z" />
-      <path d="M220 162L272 192L324 162M272 192V252" />
-    </g>
-    {/* Highlighted core cube */}
-    <g stroke="var(--accent)" stroke-width="1.6">
-      <path
-        d="M220 122L254 142V182L220 202L186 182V142L220 122Z"
-        fill="var(--bg)"
-        fill-opacity="0.75"
-      />
-      <path d="M186 142L220 162L254 142M220 162V202" />
-    </g>
-    {/* Callout leader lines + nodes */}
-    <g stroke="var(--border-strong)" stroke-width="1">
-      <path d="M140 62H180L198 84" />
-      <path d="M300 62H260L242 84" />
-      <path d="M132 270H168L190 242" />
-      <path d="M308 270H272L250 242" />
-    </g>
-    <rect
-      x="136"
-      y="59"
-      width="6"
-      height="6"
-      fill="var(--bg)"
-      stroke="var(--text-secondary)"
-      stroke-width="1"
-    />
-    <rect
-      x="298"
-      y="59"
-      width="6"
-      height="6"
-      fill="var(--bg)"
-      stroke="var(--text-secondary)"
-      stroke-width="1"
-    />
-    <rect
-      x="128"
-      y="267"
-      width="6"
-      height="6"
-      fill="var(--bg)"
-      stroke="var(--text-secondary)"
-      stroke-width="1"
-    />
-    <rect
-      x="306"
-      y="267"
-      width="6"
-      height="6"
-      fill="var(--bg)"
-      stroke="var(--text-secondary)"
-      stroke-width="1"
-    />
-  </svg>
-)}
-
 {variant === "focus-platforms" && (
   <svg
-    class="bp-diagram bp-diagram--card"
+    class="bp-diagram bp-diagram--card focus-svg focus-svg--platforms"
     viewBox="0 0 180 120"
     fill="none"
     aria-hidden="true"
   >
     <path
-      d="M90 16L142 42L90 68L38 42L90 16Z"
+      class="focus-anim-axis"
+      d="M90 14V108"
       stroke="var(--text-secondary)"
-      stroke-width="1.2"
+      stroke-width="1"
     />
     <path
+      class="focus-anim-top"
+      d="M90 16L142 42L90 68L38 42L90 16Z"
+      stroke="var(--text-secondary)"
+      stroke-width="1.25"
+    />
+    <path
+      class="focus-anim-mid"
       d="M90 38L142 64L90 90L38 64L90 38Z"
       stroke="var(--accent)"
       stroke-width="1.5"
+      fill="var(--accent)"
+      fill-opacity="0"
     />
     <path
+      class="focus-anim-bot"
       d="M90 60L142 86L90 112L38 86L90 60Z"
-      stroke="var(--border-strong)"
-      stroke-width="1.2"
+      stroke="var(--text-secondary)"
+      stroke-width="1.25"
     />
   </svg>
 )}
 
 {variant === "focus-automation" && (
   <svg
-    class="bp-diagram bp-diagram--card"
+    class="bp-diagram bp-diagram--card focus-svg focus-svg--automation"
     viewBox="0 0 180 120"
     fill="none"
     aria-hidden="true"
   >
-    <g stroke="var(--text-secondary)" stroke-width="1.2">
+    <g stroke="var(--text-secondary)" stroke-width="1.25">
       <path d="M90 14L108 24V44L90 54L72 44V24L90 14Z" />
       <path d="M72 24L90 34L108 24M90 34V54" />
       <path d="M46 66L64 76V96L46 106L28 96V76L46 66Z" />
@@ -130,66 +64,127 @@ const { variant } = Astro.props;
       <path d="M134 66L152 76V96L134 106L116 96V76L134 66Z" />
       <path d="M116 76L134 86L152 76M134 86V106" />
     </g>
-    <path
-      d="M90 54V72M90 72L64 86M90 72L116 86"
-      stroke="var(--accent)"
-      stroke-width="1.5"
-    />
-    <circle cx="90" cy="72" r="3" fill="var(--accent)" />
+    <g class="focus-anim-conn" stroke="var(--accent)" stroke-width="1.25">
+      <path d="M90 54V72" />
+      <path d="M64 86L90 72" />
+      <path d="M116 86L90 72" />
+    </g>
+    <g class="focus-anim-pulse" stroke="var(--accent)" stroke-width="1.75">
+      <path d="M90 54V72" />
+      <path d="M64 86L90 72" />
+      <path d="M116 86L90 72" />
+    </g>
+    <circle class="focus-anim-dot" cx="90" cy="72" r="3" fill="var(--accent)" />
   </svg>
 )}
 
 {variant === "focus-infra" && (
   <svg
-    class="bp-diagram bp-diagram--card"
+    class="bp-diagram bp-diagram--card focus-svg focus-svg--infra"
     viewBox="0 0 180 120"
     fill="none"
     aria-hidden="true"
   >
-    <g stroke="var(--border-strong)" stroke-width="1.1">
-      <path d="M90 14L126 34V74L90 94L54 74V34L90 14Z" />
-      <path d="M54 34L90 54L126 34M90 54V94" />
-      <path d="M72 24L108 44V84M108 24L72 44V84" />
+    {/* 3-block open isometric base */}
+    <g
+      stroke="var(--text-secondary)"
+      stroke-width="1.25"
+      stroke-linejoin="round"
+    >
+      <path d="M90 22L108 32V52L90 62L72 52V32L90 22Z" />
+      <path d="M72 32L90 42L108 32M90 42V62" />
+
+      <path d="M66 36L84 46V66L66 76L48 66V46L66 36Z" />
+      <path d="M48 46L66 56L84 46M66 56V76" />
+
+      <path d="M114 36L132 46V66L114 76L96 66V46L114 36Z" />
+      <path d="M96 46L114 56L132 46M114 56V76" />
     </g>
-    <g stroke="var(--accent)" stroke-width="1.5">
+
+    {/* Faint dashed drop guides below lifted 4th slot */}
+    <g
+      class="focus-anim-guides"
+      stroke="var(--text-secondary)"
+      stroke-width="1"
+      stroke-dasharray="2 3"
+    >
+      <path d="M72 82V95" />
+      <path d="M108 82V95" />
+    </g>
+
+    {/* Lifted accent module cube */}
+    <g
+      class="focus-anim-module"
+      stroke="var(--accent)"
+      stroke-width="1.5"
+      stroke-linejoin="round"
+    >
       <path
-        d="M90 38L108 48V68L90 78L72 68V48L90 38Z"
+        d="M90 50L108 60V80L90 90L72 80V60L90 50Z"
         fill="var(--bg)"
-        fill-opacity="0.7"
+        fill-opacity="0.88"
       />
-      <path d="M72 48L90 58L108 48M90 58V78" />
+      <path d="M72 60L90 70L108 60M90 70V90" />
     </g>
   </svg>
 )}
 
 {variant === "focus-strategy" && (
   <svg
-    class="bp-diagram bp-diagram--card"
+    class="bp-diagram bp-diagram--card focus-svg focus-svg--strategy"
     viewBox="0 0 180 120"
     fill="none"
     aria-hidden="true"
   >
-    <path
-      d="M90 14L130 37V83L90 106L50 83V37L90 14Z"
-      stroke="var(--border-strong)"
-      stroke-width="1.15"
-    />
-    <circle
-      cx="90"
-      cy="60"
-      r="24"
+    {/* Open 30-degree isometric diamond floor grid */}
+    <g stroke="var(--text-secondary)" stroke-width="1.15" opacity="0.55">
+      <path d="M90 32L146 64L90 96L34 64Z" />
+      <path d="M62 48L118 80M118 48L62 80" />
+    </g>
+
+    {/* Muted grey alternate/unused nodes */}
+    <g
+      class="focus-anim-alt-nodes"
       stroke="var(--text-secondary)"
-      stroke-width="1.1"
-      opacity="0.65"
+      stroke-width="1.25"
+      fill="var(--bg)"
+    >
+      <circle cx="62" cy="48" r="3" />
+      <circle cx="90" cy="64" r="3" />
+      <circle cx="118" cy="80" r="3" />
+    </g>
+
+    {/* Ghost route track + animated stepped accent route */}
+    <path
+      d="M52 74L76 60L90 68L114 54V44"
+      stroke="var(--accent)"
+      stroke-width="1.2"
+      opacity="0.25"
     />
     <path
-      d="M90 14V106M50 37L130 83M130 37L50 83"
-      stroke="var(--border-strong)"
-      stroke-width="1"
+      class="focus-anim-route"
+      d="M52 74L76 60L90 68L114 54V44"
+      stroke="var(--accent)"
+      stroke-width="1.6"
+      stroke-linejoin="round"
     />
-    <g stroke="var(--accent)" stroke-width="1.5">
-      <path d="M90 40L108 50V70L90 80L72 70V50L90 40Z" />
-      <path d="M72 50L90 60L108 50M90 60V80" />
+
+    {/* Entry dot (bottom-left) */}
+    <circle cx="52" cy="74" r="3" fill="var(--accent)" />
+
+    {/* Small target isometric cube (top-right) */}
+    <g
+      class="focus-anim-target"
+      stroke="var(--accent)"
+      stroke-width="1.35"
+      stroke-linejoin="round"
+    >
+      <path
+        d="M126 22L140 30V46L126 54L112 46V30L126 22Z"
+        fill="var(--bg)"
+        fill-opacity="0.85"
+      />
+      <path d="M112 30L126 38L140 30M126 38V54" />
     </g>
   </svg>
 )}
@@ -337,37 +332,241 @@ const { variant } = Astro.props;
 
 {variant === "about-orbit" && (
   <svg
-    class="bp-diagram bp-diagram--about"
-    viewBox="0 0 360 220"
+    class="bp-diagram bp-diagram--about about-viewport-svg"
+    viewBox="0 0 380 220"
     fill="none"
-    aria-hidden="true"
+    aria-label="Interactive isometric viewport showing product design systems, full-stack architecture, and open-source tools"
   >
-    <g stroke="var(--border-strong)" stroke-width="1" opacity="0.7">
-      <path d="M160 36L276 102L160 168L44 102L160 36Z" />
-      <path d="M84 80L200 146M120 58L236 124" />
-      <path d="M236 80L120 146M200 58L84 124" />
+    <g
+      class="about-orbit-grid"
+      stroke="var(--border-strong)"
+      stroke-width="1"
+      opacity="0.55"
+    >
+      <path d="M190 110L262 152L190 194L118 152L190 110Z" />
+      <path d="M142 138L214 180M166 124L238 166" />
+      <path d="M238 138L166 180M214 124L142 166" />
     </g>
-    <g stroke="var(--text-secondary)" stroke-width="1.2">
-      <path d="M132 58L174 82V130L132 154L90 130V82L132 58Z" />
-      <path d="M90 82L132 106L174 82M132 106V154" />
-      <path d="M188 94L230 118V166L188 190L146 166V118L188 94Z" />
-      <path d="M146 118L188 142L230 118M188 142V190" />
-    </g>
-    <g stroke="var(--accent)" stroke-width="1.6">
+
+    <g class="about-scene about-scene--1" aria-hidden="true">
       <path
-        d="M196 44L234 66V110L196 132L158 110V66L196 44Z"
-        fill="var(--bg)"
-        fill-opacity="0.78"
+        class="about-s1-base"
+        d="M190 127L234 152L190 177L146 152Z"
+        stroke="var(--accent)"
+        stroke-width="1.2"
+        fill="var(--accent)"
+        fill-opacity="0.06"
       />
-      <path d="M158 66L196 88L234 66M196 88V132" />
+      <g class="about-s1-edges">
+        <path
+          class="about-s1-edge-back"
+          d="M190 127V77"
+          stroke="var(--accent)"
+          stroke-width="1"
+          opacity="0.45"
+        />
+        <path
+          class="about-s1-edge"
+          d="M146 152V102"
+          stroke="var(--accent)"
+          stroke-width="1.25"
+        />
+        <path
+          class="about-s1-edge"
+          d="M190 177V127"
+          stroke="var(--accent)"
+          stroke-width="1.25"
+        />
+        <path
+          class="about-s1-edge"
+          d="M234 152V102"
+          stroke="var(--accent)"
+          stroke-width="1.25"
+        />
+      </g>
+      <path
+        class="about-s1-top"
+        d="M190 127L234 152L190 177L146 152Z"
+        stroke="var(--accent)"
+        stroke-width="1.25"
+        fill="var(--bg)"
+        fill-opacity="0.8"
+      />
+      <g class="about-s1-sys" stroke="var(--text-secondary)" stroke-width="1">
+        <path d="M168 90L212 115M168 115L212 90" opacity="0.65" />
+        <path d="M190 102V152" stroke-dasharray="2 2" opacity="0.7" />
+        <path d="M146 127L190 152L234 127" opacity="0.55" />
+      </g>
     </g>
-    <g stroke="var(--border-strong)" stroke-width="1">
-      <path d="M234 68H296" />
-      <path d="M234 110H296" />
-      <path d="M230 152H296" />
+
+    <g class="about-scene about-scene--2" aria-hidden="true">
+      <line
+        x1="160"
+        y1="12"
+        x2="160"
+        y2="106"
+        stroke="var(--accent)"
+        stroke-width="1.15"
+        opacity="0.45"
+      />
+      <g class="about-s2-layer about-s2-layer--4">
+        <path class="about-s2-plane" d="M160 73L190 90L160 107L130 90Z" />
+        <line class="about-s2-tick" x1="190" y1="90" x2="222" y2="90" />
+        <text
+          class="about-svg-tag about-s2-tag"
+          x="230"
+          y="93"
+          text-anchor="start"
+        >
+          AUTO
+        </text>
+      </g>
+      <g class="about-s2-layer about-s2-layer--3">
+        <path class="about-s2-plane" d="M160 52L190 69L160 86L130 69Z" />
+        <line class="about-s2-tick" x1="190" y1="69" x2="222" y2="69" />
+        <text
+          class="about-svg-tag about-s2-tag"
+          x="230"
+          y="72"
+          text-anchor="start"
+        >
+          APIS
+        </text>
+      </g>
+      <g class="about-s2-layer about-s2-layer--2">
+        <path class="about-s2-plane" d="M160 31L190 48L160 65L130 48Z" />
+        <line class="about-s2-tick" x1="190" y1="48" x2="222" y2="48" />
+        <text
+          class="about-svg-tag about-s2-tag"
+          x="230"
+          y="51"
+          text-anchor="start"
+        >
+          FRONTEND
+        </text>
+      </g>
+      <g class="about-s2-layer about-s2-layer--1">
+        <path class="about-s2-plane" d="M160 10L190 27L160 44L130 27Z" />
+        <line class="about-s2-tick" x1="190" y1="27" x2="222" y2="27" />
+        <text
+          class="about-svg-tag about-s2-tag"
+          x="230"
+          y="30"
+          text-anchor="start"
+        >
+          DESIGN
+        </text>
+      </g>
+      <line
+        class="about-s2-pulse"
+        x1="160"
+        y1="12"
+        x2="160"
+        y2="106"
+        stroke="var(--accent)"
+        stroke-width="1.8"
+        stroke-linecap="round"
+      />
+      <circle class="about-s2-dot about-s2-dot--1" cx="160" cy="27" r="2.2" />
+      <circle class="about-s2-dot about-s2-dot--2" cx="160" cy="48" r="2.2" />
+      <circle class="about-s2-dot about-s2-dot--3" cx="160" cy="69" r="2.2" />
+      <circle class="about-s2-dot about-s2-dot--4" cx="160" cy="90" r="2.2" />
     </g>
-    <circle cx="234" cy="68" r="2.5" fill="var(--accent)" />
-    <circle cx="234" cy="110" r="2.5" fill="var(--text-secondary)" />
-    <circle cx="230" cy="152" r="2.5" fill="var(--text-secondary)" />
+
+    <g class="about-scene about-scene--3" aria-hidden="true">
+      <line
+        class="about-s3-trail"
+        x1="210"
+        y1="102"
+        x2="262"
+        y2="72"
+        stroke="var(--border-strong)"
+        stroke-width="1"
+        stroke-dasharray="3 3"
+      />
+      <line
+        class="about-s3-trail"
+        x1="170"
+        y1="126"
+        x2="122"
+        y2="154"
+        stroke="var(--border-strong)"
+        stroke-width="1"
+        stroke-dasharray="3 3"
+      />
+      <line
+        class="about-s3-pulse about-s3-pulse--tr"
+        x1="210"
+        y1="102"
+        x2="262"
+        y2="72"
+        stroke="var(--accent)"
+        stroke-width="1.5"
+        stroke-linecap="round"
+      />
+      <line
+        class="about-s3-pulse about-s3-pulse--bl"
+        x1="170"
+        y1="126"
+        x2="122"
+        y2="154"
+        stroke="var(--accent)"
+        stroke-width="1.5"
+        stroke-linecap="round"
+      />
+      <g class="about-s3-main">
+        <path
+          d="M190 84L216 99V129L190 144L164 129V99L190 84Z"
+          fill="var(--bg)"
+          fill-opacity="0.9"
+          stroke="var(--text-secondary)"
+          stroke-width="1.2"
+        />
+        <path
+          d="M164 99L190 114L216 99M190 114V144"
+          stroke="var(--text-secondary)"
+          stroke-width="1.2"
+        />
+      </g>
+      <g class="about-s3-cube about-s3-cube--tr">
+        <path
+          d="M262 56L276 64V80L262 88L248 80V64L262 56Z"
+          fill="var(--bg)"
+          fill-opacity="0.88"
+          stroke="var(--accent)"
+          stroke-width="1.25"
+        />
+        <path
+          d="M248 64L262 72L276 64M262 72V88"
+          stroke="var(--accent)"
+          stroke-width="1.25"
+        />
+      </g>
+      <g class="about-s3-cube about-s3-cube--bl">
+        <path
+          d="M122 138L136 146V162L122 170L108 162V146L122 138Z"
+          fill="var(--bg)"
+          fill-opacity="0.88"
+          stroke="var(--accent)"
+          stroke-width="1.25"
+        />
+        <path
+          d="M108 146L122 154L136 146M122 154V170"
+          stroke="var(--accent)"
+          stroke-width="1.25"
+        />
+      </g>
+      <text
+        class="about-svg-tag about-s3-tag"
+        x="286"
+        y="75"
+        text-anchor="start"
+      >
+        TOKENOS
+      </text>
+      <text class="about-svg-tag about-s3-tag" x="98" y="157" text-anchor="end">
+        SWISS KNIFE FLOW
+      </text>
+    </g>
   </svg>
 )}

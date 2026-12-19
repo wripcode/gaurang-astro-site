@@ -64,7 +64,7 @@ export const sectionInventory: ComponentInventoryItem[] = [
     name: "Hero",
     group: "SECTION · HOME",
     path: "src/components/sections/home/Hero.astro",
-    role: "Primary home banner with status eyebrow, display h1, dual CTAs, isometric system diagram, and motto bar.",
+    role: "Primary home banner with display h1, editorial copy, dual CTAs, interactive cube assembly, and motto bar.",
   },
   {
     name: "FeaturedLab",

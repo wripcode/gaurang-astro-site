@@ -1,5 +1,5 @@
 ---
-/** Engineering principles band: 5-column bordered cards with isometric icons. */
+/** Engineering principles band: left heading, right subcopy, 5-column cards below. */
 import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
 import BlueprintIcon from "@/components/ui/BlueprintIcon.astro";
 import type { PrincipleItem } from "@/data/home";
@@ -7,13 +7,17 @@ import type { PrincipleItem } from "@/data/home";
 interface Props {
   /** Rail index, e.g. "01". */
   num: string;
-  /** Section heading. */
-  heading: string;
+  /** First part of the section heading. */
+  headingStart: string;
+  /** Accented closing words of the heading. */
+  headingAccent: string;
+  /** Right-column subcopy. */
+  intro: string;
   /** Five principle cards. */
   items: PrincipleItem[];
 }
 
-const { num, heading, items = [] } = Astro.props;
+const { num, headingStart, headingAccent, intro, items = [] } = Astro.props;
 ---
 
 <BlueprintRow
@@ -24,10 +28,15 @@ const { num, heading, items = [] } = Astro.props;
   contentClass="section-body"
   module="reveal"
 >
-  <div class="section-head">
+  <div class="home-sec-head">
     <h2 id="principles-heading" class="section-title" data-reveal>
-      {heading}
+      {headingStart}
+      <br />
+      <span class="hero-title-accent">{headingAccent}</span>
     </h2>
+    <p class="home-sec-intro" data-reveal>
+      {intro}
+    </p>
   </div>
 
   <div class="home-grid-5">
