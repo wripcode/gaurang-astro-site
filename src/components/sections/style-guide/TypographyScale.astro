@@ -1,0 +1,66 @@
+---
+/** Font families and fluid typography scale for /style-guide/. */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import type { FontFamilyToken, TypeSpec } from "@/data/style-guide";
+
+interface Props {
+  /** Rail index, e.g. "02". */
+  num: string;
+  /** Font family tokens. */
+  families: FontFamilyToken[];
+  /** Type scale specimens. */
+  scale: TypeSpec[];
+}
+
+const { num, families = [], scale = [] } = Astro.props;
+---
+
+<BlueprintRow
+  num={num}
+  label="TYPE"
+  tick
+  labelledby="sg-type-heading"
+  contentClass="section-body"
+  module="reveal"
+>
+  <div class="section-head">
+    <h2 id="sg-type-heading" class="section-title">
+      Typography
+    </h2>
+    <span class="section-sub">GEIST &middot; GEIST MONO</span>
+  </div>
+
+  <div class="sg-subsection">
+    <h3 class="sg-subhead">Font families</h3>
+    <div class="sg-font-grid">
+      {families.map((font) => (
+        <div class="sg-font-card" data-reveal>
+          <span class="sg-spec-cat">{font.name}</span>
+          <p class="sg-font-sample" data-family={font.name}>
+            {font.sample}
+          </p>
+          <p class="sg-token-role">{font.usage}</p>
+          <p class="sg-font-stack">{font.stack}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="sg-subsection">
+    <h3 class="sg-subhead">Type scale</h3>
+    <ul class="sg-type-list">
+      {scale.map((item) => (
+        <li class="sg-type-row" data-reveal>
+          <div class="sg-type-meta">
+            <span class="sg-type-name">{item.name}</span>
+            <span class="sg-type-spec">{item.size}</span>
+            <span class="sg-type-spec">{item.meta}</span>
+          </div>
+          <p class="sg-type-sample" data-scale={item.variant}>
+            {item.sample}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BlueprintRow>

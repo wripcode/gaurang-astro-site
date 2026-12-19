@@ -1,0 +1,45 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/sections/shared/PageIntro.astro";
+import ColorTokens from "@/components/sections/style-guide/ColorTokens.astro";
+import TypographyScale from "@/components/sections/style-guide/TypographyScale.astro";
+import SpacingSizes from "@/components/sections/style-guide/SpacingSizes.astro";
+import MotionSpecs from "@/components/sections/style-guide/MotionSpecs.astro";
+import Cta from "@/components/sections/shared/Cta.astro";
+import {
+  breakpoints,
+  colorTokens,
+  contrastPairs,
+  fontFamilies,
+  motionTokens,
+  sizeSpecs,
+  spaceTokens,
+  typeScale,
+} from "@/data/style-guide";
+---
+
+<BaseLayout
+  title="Style guide"
+  description="Design tokens, color modes, typography scale, spacing primitives, grid sizes, and motion rules."
+>
+  <PageIntro
+    label="STYLE GUIDE"
+    title="Style guide"
+    lead="All color tokens, typography scales, spacing clamps, grid dimensions, breakpoints, and motion rules defined in src/styles/tokens.css."
+  />
+  <ColorTokens num="01" tokens={colorTokens} pairs={contrastPairs} />
+  <TypographyScale num="02" families={fontFamilies} scale={typeScale} />
+  <SpacingSizes
+    num="03"
+    spaces={spaceTokens}
+    sizes={sizeSpecs}
+    breakpoints={breakpoints}
+  />
+  <MotionSpecs num="04" motion={motionTokens} />
+  <Cta
+    num="05"
+    heading="Inspect every UI building block in place."
+    linkLabel="Components"
+    href="/components/"
+  />
+</BaseLayout>

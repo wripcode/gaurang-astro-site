@@ -1,0 +1,78 @@
+---
+/** Live blueprint grid primitives: BlueprintRow and Crosshair for /components/. */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import Crosshair from "@/components/blueprint/Crosshair.astro";
+
+interface Props {
+  /** Rail index, e.g. "02". */
+  num: string;
+}
+
+const { num } = Astro.props;
+---
+
+<BlueprintRow
+  num={num}
+  label="BLUEPRINT"
+  tick
+  labelledby="cmp-blueprint-heading"
+  contentClass="section-body"
+  module="reveal"
+>
+  <div class="section-head">
+    <h2 id="cmp-blueprint-heading" class="section-title">
+      Grid primitives
+    </h2>
+    <span class="section-sub">BLUEPRINTROW · CROSSHAIR</span>
+  </div>
+
+  <div class="cmp-group" data-reveal>
+    <div class="cmp-label-row">
+      <h3 class="cmp-name">BlueprintRow</h3>
+      <span class="cmp-source">
+        src/components/blueprint/BlueprintRow.astro
+      </span>
+    </div>
+    <div class="cmp-frame">
+      <BlueprintRow
+        as="div"
+        num="XX"
+        label="SAMPLE"
+        tick
+        ariaLabel="BlueprintRow sample"
+        contentClass="section-body"
+      >
+        <p class="page-lead">
+          Two-column band with a fixed index rail on the left, registration
+          crosshairs at rail junctions, and a fluid content cell on the right.
+        </p>
+      </BlueprintRow>
+    </div>
+  </div>
+
+  <div class="cmp-group" data-reveal>
+    <div class="cmp-label-row">
+      <h3 class="cmp-name">Crosshair</h3>
+      <span class="cmp-source">
+        src/components/blueprint/Crosshair.astro (hidden at &le; 820px)
+      </span>
+    </div>
+    <div class="cmp-crosshair-grid">
+      <div class="cmp-crosshair-box">
+        <Crosshair at="tr" />
+        <span class="cmp-name">at="tr"</span>
+        <span class="cmp-source">Top-right junction</span>
+      </div>
+      <div class="cmp-crosshair-box">
+        <Crosshair at="bl" />
+        <span class="cmp-name">at="bl"</span>
+        <span class="cmp-source">Bottom-left junction</span>
+      </div>
+      <div class="cmp-crosshair-box">
+        <Crosshair at="br" />
+        <span class="cmp-name">at="br"</span>
+        <span class="cmp-source">Bottom-right junction</span>
+      </div>
+    </div>
+  </div>
+</BlueprintRow>

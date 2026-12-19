@@ -1,0 +1,40 @@
+---
+/** Motion durations, easing curve, and reduced-motion guarantees for /style-guide/. */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import type { MotionSpec } from "@/data/style-guide";
+
+interface Props {
+  /** Rail index, e.g. "04". */
+  num: string;
+  /** Motion and timing tokens. */
+  motion: MotionSpec[];
+}
+
+const { num, motion = [] } = Astro.props;
+---
+
+<BlueprintRow
+  num={num}
+  label="MOTION"
+  labelledby="sg-motion-heading"
+  contentClass="section-body"
+  module="reveal"
+>
+  <div class="section-head">
+    <h2 id="sg-motion-heading" class="section-title">
+      Motion &amp; timing
+    </h2>
+    <span class="section-sub">TRANSFORM &amp; OPACITY ONLY</span>
+  </div>
+
+  <div class="sg-spec-list sg-spec-list--two">
+    {motion.map((item) => (
+      <div class="sg-spec-item" data-reveal>
+        <span class="sg-spec-cat">TOKEN</span>
+        <span class="sg-spec-val">{item.name}</span>
+        <span class="sg-type-spec">{item.value}</span>
+        <p class="sg-spec-note">{item.role}</p>
+      </div>
+    ))}
+  </div>
+</BlueprintRow>

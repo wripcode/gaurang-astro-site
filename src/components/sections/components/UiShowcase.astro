@@ -1,0 +1,145 @@
+---
+/** Core UI components showcase: Tag, buttons, Card, EntryRow, SpecCell, EmailBar, ContactSpecs. */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import Card from "@/components/ui/Card.astro";
+import ContactSpecs from "@/components/ui/ContactSpecs.astro";
+import EmailBar from "@/components/ui/EmailBar.astro";
+import EntryRow from "@/components/ui/EntryRow.astro";
+import SpecCell from "@/components/ui/SpecCell.astro";
+import Tag from "@/components/ui/Tag.astro";
+import type { EntryItem } from "@/lib/entry";
+
+interface Props {
+  /** Rail index, e.g. "03". */
+  num: string;
+  /** Sample cards for the Card grid specimen. */
+  cards: EntryItem[];
+  /** Sample rows for the EntryRow ledger specimen. */
+  rows: EntryItem[];
+}
+
+const { num, cards = [], rows = [] } = Astro.props;
+---
+
+<BlueprintRow
+  num={num}
+  label="UI PARTS"
+  tick
+  labelledby="cmp-ui-heading"
+  contentClass="section-body"
+  module="reveal"
+>
+  <div class="section-head">
+    <h2 id="cmp-ui-heading" class="section-title">
+      UI components
+    </h2>
+    <span class="section-sub">TAGS · BUTTONS · CARDS · LEDGER · SPECS</span>
+  </div>
+
+  <div class="cmp-group" data-reveal>
+    <div class="cmp-label-row">
+      <h3 class="cmp-name">Tag &amp; action controls</h3>
+      <span class="cmp-source">Tag.astro · buttons.css · entry.css</span>
+    </div>
+    <div class="cmp-specimen cmp-specimen--bg">
+      <ul class="tag-list">
+        <li>
+          <Tag>default</Tag>
+        </li>
+        <li>
+          <Tag accent>accent</Tag>
+        </li>
+        <li>
+          <Tag>astro</Tag>
+        </li>
+        <li>
+          <Tag>typescript</Tag>
+        </li>
+      </ul>
+      <div class="cmp-control-box">
+        <button type="button" class="btn-copy">
+          Copy button
+        </button>
+      </div>
+      <a class="cta-link" href="/style-guide/">
+        <span>CTA link</span>
+        <span aria-hidden="true">&#8599;</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="cmp-group">
+    <div class="cmp-label-row">
+      <h3 class="cmp-name">Card &amp; .card-grid</h3>
+      <span class="cmp-source">src/components/ui/Card.astro</span>
+    </div>
+    <div class="card-grid">
+      {cards.map((item) => (
+        <Card
+          href={item.href}
+          title={item.title}
+          summary={item.summary}
+          tags={item.tags}
+          badge={item.status}
+        />
+      ))}
+    </div>
+  </div>
+
+  <div class="cmp-group">
+    <div class="cmp-label-row">
+      <h3 class="cmp-name">EntryRow &amp; .entry-list</h3>
+      <span class="cmp-source">src/components/ui/EntryRow.astro</span>
+    </div>
+    <ul class="entry-list">
+      {rows.map((item) => (
+        <EntryRow
+          href={item.href}
+          title={item.title}
+          summary={item.summary}
+          date={item.date}
+          tags={item.tags}
+          status={item.status}
+        />
+      ))}
+    </ul>
+    <p class="entry-empty">
+      Empty list state (.entry-empty) — Nothing here yet.
+    </p>
+  </div>
+
+  <div class="cmp-group">
+    <div class="cmp-label-row">
+      <h3 class="cmp-name">SpecCell &amp; EmailBar</h3>
+      <span class="cmp-source">SpecCell.astro · EmailBar.astro</span>
+    </div>
+    <div class="spec-grid">
+      <SpecCell
+        href="/lab/"
+        value="Internal SpecCell &#8599;"
+        label="LINKED CELL"
+        note="Renders an anchor when href is provided."
+      />
+      <SpecCell
+        value="Plain SpecCell"
+        label="STATIC BOX"
+        note="Renders a div without href for informational specs."
+      />
+      <SpecCell
+        value="Slotted EmailBar"
+        label="INTERACTIVE SLOT"
+        note="Copies email with live status feedback."
+      >
+        <EmailBar />
+      </SpecCell>
+    </div>
+  </div>
+
+  <div class="cmp-group">
+    <div class="cmp-label-row">
+      <h3 class="cmp-name">ContactSpecs</h3>
+      <span class="cmp-source">src/components/ui/ContactSpecs.astro</span>
+    </div>
+    <ContactSpecs />
+  </div>
+</BlueprintRow>

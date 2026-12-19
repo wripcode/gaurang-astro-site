@@ -1,0 +1,37 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/sections/shared/PageIntro.astro";
+import ChromeShowcase from "@/components/sections/components/ChromeShowcase.astro";
+import BlueprintShowcase from "@/components/sections/components/BlueprintShowcase.astro";
+import UiShowcase from "@/components/sections/components/UiShowcase.astro";
+import ProseShowcase from "@/components/sections/components/ProseShowcase.astro";
+import SectionsInventory from "@/components/sections/components/SectionsInventory.astro";
+import Cta from "@/components/sections/shared/Cta.astro";
+import {
+  sampleCards,
+  sampleRows,
+  sectionInventory,
+} from "@/data/components-page";
+---
+
+<BaseLayout
+  title="Components"
+  description="Live showcase of layout chrome, blueprint grid primitives, UI building blocks, prose styles, and page sections."
+>
+  <PageIntro
+    label="COMPONENTS"
+    title="Components"
+    lead="Live catalog of every layout, grid primitive, UI block, prose element, and section pattern across the site."
+  />
+  <ChromeShowcase num="01" />
+  <BlueprintShowcase num="02" />
+  <UiShowcase num="03" cards={sampleCards} rows={sampleRows} />
+  <ProseShowcase num="04" />
+  <SectionsInventory num="05" items={sectionInventory} />
+  <Cta
+    num="06"
+    heading="Review the design tokens and scales."
+    linkLabel="Style guide"
+    href="/style-guide/"
+  />
+</BaseLayout>

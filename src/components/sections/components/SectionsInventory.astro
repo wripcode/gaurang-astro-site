@@ -1,0 +1,41 @@
+---
+/** Inventory of full-width section components and head primitives for /components/. */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import type { ComponentInventoryItem } from "@/data/components-page";
+
+interface Props {
+  /** Rail index, e.g. "05". */
+  num: string;
+  /** Section and head component inventory items. */
+  items: ComponentInventoryItem[];
+}
+
+const { num, items = [] } = Astro.props;
+---
+
+<BlueprintRow
+  num={num}
+  label="SECTIONS"
+  tick
+  labelledby="cmp-sections-heading"
+  contentClass="section-body"
+  module="reveal"
+>
+  <div class="section-head">
+    <h2 id="cmp-sections-heading" class="section-title">
+      Section &amp; head components
+    </h2>
+    <span class="section-sub">FULL-WIDTH BANDS</span>
+  </div>
+
+  <div class="cmp-inventory-grid">
+    {items.map((item) => (
+      <div class="cmp-inventory-item" data-reveal>
+        <span class="cmp-inventory-group">{item.group}</span>
+        <h3 class="cmp-inventory-title">{item.name}</h3>
+        <span class="cmp-source">{item.path}</span>
+        <p class="cmp-inventory-role">{item.role}</p>
+      </div>
+    ))}
+  </div>
+</BlueprintRow>

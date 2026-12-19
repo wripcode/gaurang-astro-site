@@ -1,0 +1,65 @@
+---
+/** Prose typography and entry metadata specimen for /components/. */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import Tag from "@/components/ui/Tag.astro";
+
+interface Props {
+  /** Rail index, e.g. "04". */
+  num: string;
+}
+
+const { num } = Astro.props;
+---
+
+<BlueprintRow
+  num={num}
+  label="PROSE"
+  tick
+  labelledby="cmp-prose-heading"
+  contentClass="section-body"
+  module="reveal"
+>
+  <div class="section-head">
+    <h2 id="cmp-prose-heading" class="section-title">
+      Markdown &amp; prose
+    </h2>
+    <span class="section-sub">ENTRYBODY · PROSE.CSS</span>
+  </div>
+
+  <div class="cmp-prose-box" data-reveal>
+    <div class="entry-meta-line">
+      <span>DEC 19, 2026</span>
+      <Tag accent>shipped</Tag>
+      <a href="/lab/">Example link &#8599;</a>
+    </div>
+
+    <div class="prose">
+      <h2>Section heading inside prose</h2>
+      <p>
+        Long-form markdown content uses <strong>high-contrast emphasis</strong>,
+        underlined
+        <a href="/style-guide/">accent links</a>, and inline{" "}
+        <code>code tokens</code> capped at 68ch for reading comfort.
+      </p>
+      <h3>Subsection heading</h3>
+      <ul>
+        <li>
+          Consistent spacing via <code>.prose &gt; * + *</code>
+        </li>
+        <li>Theme-aware syntax highlighting variables</li>
+      </ul>
+      <blockquote>
+        <p>
+          Blockquotes carry a 2px --accent left border and inherit secondary
+          prose contrast.
+        </p>
+      </blockquote>
+      <pre><code>const row = "&lt;BlueprintRow num=\"01\" label=\"LAB\" /&gt;";</code></pre>
+      <hr />
+      <p>
+        Horizontal dividers render as 1px hairlines matching the outer blueprint
+        grid.
+      </p>
+    </div>
+  </div>
+</BlueprintRow>

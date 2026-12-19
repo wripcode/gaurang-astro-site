@@ -1,0 +1,65 @@
+---
+/** Live layout chrome showcase: Navbar, ThemeToggle, and Footer for /components/. */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import Footer from "@/components/layout/Footer.astro";
+import Navbar from "@/components/layout/Navbar.astro";
+import ThemeToggle from "@/components/layout/ThemeToggle.astro";
+
+interface Props {
+  /** Rail index, e.g. "01". */
+  num: string;
+}
+
+const { num } = Astro.props;
+---
+
+<BlueprintRow
+  num={num}
+  label="CHROME"
+  tick
+  labelledby="cmp-chrome-heading"
+  contentClass="section-body"
+  module="reveal"
+>
+  <div class="section-head">
+    <h2 id="cmp-chrome-heading" class="section-title">
+      Layout chrome
+    </h2>
+    <span class="section-sub">NAVBAR · THEME TOGGLE · FOOTER</span>
+  </div>
+
+  <div class="cmp-group" data-reveal>
+    <div class="cmp-label-row">
+      <h3 class="cmp-name">Navbar</h3>
+      <span class="cmp-source">src/components/layout/Navbar.astro</span>
+    </div>
+    <div class="cmp-frame">
+      <Navbar />
+    </div>
+  </div>
+
+  <div class="cmp-group" data-reveal>
+    <div class="cmp-label-row">
+      <h3 class="cmp-name">ThemeToggle</h3>
+      <span class="cmp-source">src/components/layout/ThemeToggle.astro</span>
+    </div>
+    <div class="cmp-specimen">
+      <div class="cmp-control-box">
+        <ThemeToggle />
+      </div>
+      <span class="cmp-source">
+        Interactive theme switch synced with localStorage and html[data-theme]
+      </span>
+    </div>
+  </div>
+
+  <div class="cmp-group" data-reveal>
+    <div class="cmp-label-row">
+      <h3 class="cmp-name">Footer</h3>
+      <span class="cmp-source">src/components/layout/Footer.astro</span>
+    </div>
+    <div class="cmp-frame">
+      <Footer />
+    </div>
+  </div>
+</BlueprintRow>

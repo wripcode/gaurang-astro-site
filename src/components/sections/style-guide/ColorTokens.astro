@@ -1,0 +1,63 @@
+---
+/** Color tokens and live theme contrast pairings for /style-guide/. */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import type { ColorToken, ContrastPair } from "@/data/style-guide";
+
+interface Props {
+  /** Rail index, e.g. "01". */
+  num: string;
+  /** List of color tokens from tokens.css. */
+  tokens: ColorToken[];
+  /** Live contrast pairings to preview across themes. */
+  pairs: ContrastPair[];
+}
+
+const { num, tokens = [], pairs = [] } = Astro.props;
+---
+
+<BlueprintRow
+  num={num}
+  label="COLORS"
+  tick
+  labelledby="sg-colors-heading"
+  contentClass="section-body"
+  module="reveal"
+>
+  <div class="section-head">
+    <h2 id="sg-colors-heading" class="section-title">
+      Color tokens
+    </h2>
+    <span class="section-sub">LIVE THEME TOKENS</span>
+  </div>
+
+  <div class="sg-subsection">
+    <h3 class="sg-subhead">Palette variables</h3>
+    <div class="sg-color-grid">
+      {tokens.map((token) => (
+        <div class="sg-color-card" data-reveal>
+          <div class="sg-swatch" data-token={token.name} aria-hidden="true" />
+          <div class="sg-color-meta">
+            <span class="sg-token-name">{token.name}</span>
+            <p class="sg-token-role">{token.role}</p>
+            <div class="sg-token-modes">
+              <span>DARK {token.dark}</span>
+              <span>LIGHT {token.light}</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="sg-subsection">
+    <h3 class="sg-subhead">Surface &amp; ink pairings</h3>
+    <div class="sg-contrast-grid">
+      {pairs.map((pair) => (
+        <div class="sg-contrast-card" data-pair={pair.id} data-reveal>
+          <span class="sg-contrast-label">{pair.label}</span>
+          <p class="sg-contrast-sample">{pair.sample}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</BlueprintRow>
