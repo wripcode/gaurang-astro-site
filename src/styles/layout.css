@@ -37,7 +37,7 @@ main > .blueprint-row:last-child {
 .rail-cell {
   position: relative;
   border-right: 1px solid var(--border);
-  padding: 18px 16px;
+  padding: clamp(1.625rem, 1.2rem + 1vw, 2.5rem) 16px;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -51,14 +51,14 @@ main > .blueprint-row:last-child {
 }
 
 .rail-cell--footer {
-  padding: 16px;
+  padding: clamp(1.625rem, 1.2rem + 1vw, 2.5rem) 16px;
   justify-content: center;
 }
 
 .rail-meta {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
 }
 
 .rail-num {
@@ -75,7 +75,7 @@ main > .blueprint-row:last-child {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-secondary);
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .rail-tick {
@@ -147,7 +147,7 @@ main > .blueprint-row:last-child {
     border-bottom: 1px solid var(--border);
     flex-direction: row;
     align-items: center;
-    padding: 12px var(--cell-pad-x);
+    padding: 14px var(--cell-pad-x);
   }
 
   .rail-cell--emblem {

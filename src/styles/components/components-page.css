@@ -1,7 +1,7 @@
 /* Components showcase page: framed previews, specimen blocks, and section inventory. */
 
 .cmp-group + .cmp-group {
-  margin-top: 32px;
+  margin-top: var(--space-head-gap);
 }
 
 .cmp-label-row {
@@ -10,7 +10,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 8px 16px;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .cmp-name {
@@ -78,7 +78,7 @@
 .cmp-crosshair-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: var(--space-grid-gap);
 }
 
 .cmp-crosshair-box {
@@ -104,8 +104,8 @@
 .cmp-inventory-item {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 18px;
+  gap: 8px;
+  padding: var(--card-pad-y) var(--card-pad-x);
   border-right: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   transition: background-color var(--dur-fast) var(--ease-swiss);
@@ -139,7 +139,7 @@
 }
 
 .cmp-prose-box {
-  padding: 24px 20px;
+  padding: var(--card-pad-y) var(--card-pad-x);
   border: 1px solid var(--border);
   background-color: var(--bg);
 }

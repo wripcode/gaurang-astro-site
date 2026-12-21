@@ -11,8 +11,8 @@
   display: grid;
   grid-template-columns: 7.5rem minmax(0, 1fr) auto 1.5rem;
   align-items: baseline;
-  gap: 8px 20px;
-  padding: 18px 0;
+  gap: 12px 24px;
+  padding: 28px 0;
   border-bottom: 1px solid var(--border);
   transition: background-color var(--dur-med) var(--ease-swiss);
 }
@@ -42,9 +42,9 @@
 }
 
 .entry-summary {
-  margin: 4px 0 0;
+  margin: 6px 0 0;
   font-size: 0.8125rem;
-  line-height: 1.45;
+  line-height: 1.55;
   color: var(--text-secondary);
 }
 
@@ -82,9 +82,9 @@
 .card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  min-height: 160px;
-  padding: 20px 18px;
+  gap: 14px;
+  min-height: 224px;
+  padding: var(--card-pad-y) var(--card-pad-x);
   border-right: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   transition: background-color var(--dur-med) var(--ease-swiss);
@@ -109,12 +109,13 @@
 .card-summary {
   margin: 0;
   font-size: 0.8125rem;
-  line-height: 1.45;
+  line-height: 1.58;
   color: var(--text-secondary);
 }
 
 .card .tag-list {
   margin-top: auto;
+  padding-top: 10px;
 }
 
 /* Call to action band */
@@ -123,7 +124,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px 32px;
+  gap: 20px 32px;
 }
 
 .cta-link {
@@ -166,5 +167,11 @@
 
   .card-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    min-height: auto;
   }
 }

@@ -18,11 +18,11 @@
 }
 
 .footer-col {
-  padding: 24px var(--cell-pad-x);
+  padding: clamp(2.5rem, 1.75rem + 2vw, 4rem) var(--cell-pad-x);
   border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 20px;
 }
 
 .footer-col:last-child {
@@ -64,7 +64,7 @@
   margin: 0;
   max-width: 34ch;
   font-size: 0.8125rem;
-  line-height: 1.5;
+  line-height: 1.6;
   color: var(--text-secondary);
 }
 
@@ -95,7 +95,7 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
@@ -120,10 +120,10 @@
 }
 
 .footer-col--cube {
-  padding: 20px 16px;
+  padding: 24px 16px;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
   transition: background-color 0.3s var(--ease-swiss);
 }
@@ -271,7 +271,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px 24px;
-  padding: 14px var(--cell-pad-x);
+  padding: 18px var(--cell-pad-x);
   border-top: 1px solid var(--border);
   font-family: var(--font-mono);
   font-size: 0.6875rem;
@@ -329,7 +329,7 @@
   .footer-col {
     border-right: none;
     border-bottom: 1px solid var(--border);
-    padding: 20px var(--cell-pad-x);
+    padding: 24px var(--cell-pad-x);
   }
 
   .footer-col:last-child {

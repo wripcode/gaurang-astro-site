@@ -8,12 +8,12 @@
 }
 
 .spec-cell {
-  padding: clamp(14px, 1.8vh, 20px) 18px;
+  padding: var(--card-pad-y) var(--card-pad-x);
   border-right: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   transition: background-color var(--dur-med) var(--ease-swiss);
 }
 
@@ -45,12 +45,12 @@
 .spec-note {
   margin: 0;
   font-size: 0.8125rem;
-  line-height: 1.45;
+  line-height: 1.55;
   color: var(--text-secondary);
 }
 
 .spec-email-bar {
-  margin-top: 8px;
+  margin-top: 12px;
   display: flex;
   align-items: stretch;
   border: 1px solid var(--border);
