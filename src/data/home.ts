@@ -138,8 +138,8 @@ export const principlesData = {
 };
 
 export const focusAreasData = {
-  headingStart: "Where I",
-  headingAccent: "Build Leverage",
+  headingStart: "Where I  Build",
+  headingAccent: "Leverage",
   intro:
     "Technology changes fast. I focus on building the platforms, workflows, and infrastructure that remain reliable, adaptable, and easy to own as things grow.",
   items: [
@@ -178,12 +178,7 @@ export const focusAreasData = {
       title: "SYSTEMS STRATEGY",
       description:
         "Clear architecture and stack choices made upfront, so you avoid painful rebuilds later.",
-      examples: [
-        "Architecture Audits",
-        "Stack Selection",
-        "Migrations",
-        "Scale Plans",
-      ],
+      examples: ["Arch Audits", "Migrations", "Stack Design", "Scale Plans"],
     },
   ] satisfies FocusAreaItem[],
 };
@@ -222,9 +217,9 @@ export const ideasInPracticeData = {
 };
 
 export const practiceData = {
-  headingStart: "From idea to system. Built",
-  headingAccent: "with intention.",
-  lead: "I combine design engineering, automation, and AI to build systems that are scalable, maintainable, and built for real-world use.",
+  headingStart: "From idea to system.",
+  headingAccent: "Built with intention.",
+  lead: "I combine design engineering, automation, and AI to ship scalable, maintainable systems made for real-world use.",
   cta: { label: "SEE HOW I WORK", href: "#" },
   steps: [
     {
@@ -258,7 +253,7 @@ export const practiceData = {
       description: "Ship, iterate, and evolve the system over time.",
     },
   ] satisfies PracticeStep[],
-  pipeline: ["STRATEGY", "DESIGN", "ENGINEERING", "AUTOMATION", "GROWTH"],
+  pipeline: ["DISCOVER", "DESIGN", "ENGINEER", "AUTOMATE", "EVOLVE"],
 };
 
 export const workingTogetherData = {

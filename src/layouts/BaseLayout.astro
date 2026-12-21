@@ -27,16 +27,24 @@ const { title, description, image, noindex, type } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" transition:animate="none">
+<html lang="en" data-theme="light" transition:animate="none">
   <head>
-    <BaseHead title={title} description={description} image={image} noindex={noindex} type={type} />
+    <BaseHead
+      title={title}
+      description={description}
+      image={image}
+      noindex={noindex}
+      type={type}
+    />
     <ThemeInit />
     <ClientRouter />
     <!-- Extra tags for ONE page: <script type="application/ld+json" slot="head" ...> -->
     <slot name="head" />
   </head>
   <body>
-    <a href="#main-content" class="skip-link">Skip to content</a>
+    <a href="#main-content" class="skip-link">
+      Skip to content
+    </a>
 
     <div class="page-shell">
       <div class="site-frame">

@@ -136,55 +136,63 @@ const { variant } = Astro.props;
     fill="none"
     aria-hidden="true"
   >
-    {/* Open 30-degree isometric diamond floor grid */}
-    <g stroke="var(--text-secondary)" stroke-width="1.15" opacity="0.55">
-      <path d="M90 32L146 64L90 96L34 64Z" />
-      <path d="M62 48L118 80M118 48L62 80" />
-    </g>
-
-    {/* Muted grey alternate/unused nodes */}
-    <g
-      class="focus-anim-alt-nodes"
-      stroke="var(--text-secondary)"
-      stroke-width="1.25"
-      fill="var(--bg)"
-    >
-      <circle cx="62" cy="48" r="3" />
-      <circle cx="90" cy="64" r="3" />
-      <circle cx="118" cy="80" r="3" />
-    </g>
-
-    {/* Ghost route track + animated stepped accent route */}
-    <path
-      d="M52 74L76 60L90 68L114 54V44"
-      stroke="var(--accent)"
-      stroke-width="1.2"
-      opacity="0.25"
-    />
-    <path
-      class="focus-anim-route"
-      d="M52 74L76 60L90 68L114 54V44"
-      stroke="var(--accent)"
-      stroke-width="1.6"
-      stroke-linejoin="round"
-    />
-
-    {/* Entry dot (bottom-left) */}
-    <circle cx="52" cy="74" r="3" fill="var(--accent)" />
-
-    {/* Small target isometric cube (top-right) */}
-    <g
-      class="focus-anim-target"
-      stroke="var(--accent)"
-      stroke-width="1.35"
-      stroke-linejoin="round"
-    >
+    {/* Bottom layer: wide, sturdy isometric foundation slab in accent orange */}
+    <g stroke="var(--accent)" stroke-width="1.4" stroke-linejoin="round">
       <path
-        d="M126 22L140 30V46L126 54L112 46V30L126 22Z"
-        fill="var(--bg)"
-        fill-opacity="0.85"
+        class="focus-anim-slab-top"
+        d="M90 38L142 68L90 98L38 68Z"
+        fill="var(--accent)"
       />
-      <path d="M112 30L126 38L140 30M126 38V54" />
+      <path
+        class="focus-anim-slab-side"
+        d="M38 68V78L90 108L142 78V68L90 98Z"
+        fill="var(--accent)"
+      />
+      <path d="M90 98V108" />
+    </g>
+
+    {/* Alignment ticks between floating blueprint corners and foundation surface */}
+    <g class="focus-anim-ticks" stroke="var(--text-secondary)" stroke-width="1">
+      <path d="M55 61V67" />
+      <path d="M90 81V87" />
+      <path d="M125 61V67" />
+    </g>
+
+    {/* Top layer: narrower 3D isometric wireframe structure floating above slab */}
+    <g class="focus-anim-blueprint">
+      {/* Resting dashed blueprint state */}
+      <g
+        class="focus-anim-bp-dashed"
+        stroke="var(--text-secondary)"
+        stroke-width="1.3"
+        stroke-linejoin="round"
+        stroke-dasharray="4 3"
+      >
+        <path d="M90 22L125 42L90 62L55 42Z" />
+        <path d="M55 42V68L90 88L125 68V42" />
+        <path d="M90 62V88" />
+        <path d="M90 30L111 42L90 54L69 42Z" stroke-width="1" opacity="0.65" />
+      </g>
+
+      {/* Locked solid-stroke overlay state */}
+      <g
+        class="focus-anim-bp-solid"
+        stroke="var(--text-primary)"
+        stroke-width="1.35"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M90 22L125 42V68L90 88L55 68V42Z"
+          fill="var(--bg)"
+          fill-opacity="0.72"
+        />
+        <path d="M55 42L90 62L125 42M90 62V88" />
+        <path
+          d="M90 30L111 42L90 54L69 42Z"
+          stroke="var(--accent)"
+          stroke-width="1.15"
+        />
+      </g>
     </g>
   </svg>
 )}
@@ -196,23 +204,30 @@ const { variant } = Astro.props;
     fill="none"
     aria-hidden="true"
   >
-    <path
-      d="M60 18L94 38V78L60 98L26 78V38L60 18Z"
+    {/* Neutral isometric wireframe cube */}
+    <g
       stroke="var(--text-secondary)"
       stroke-width="1.25"
-    />
+      stroke-linejoin="round"
+    >
+      <path d="M60 21L90 38V72L60 89L30 72V38Z" />
+      <path d="M30 38L60 55L90 38M60 55V89" />
+      <path d="M60 21V55M30 72L60 55L90 72" stroke-width="1" opacity="0.18" />
+    </g>
+
+    {/* Three staggered internal constraint dots clear of wireframe edges */}
+    <circle class="step-scan-dot step-scan-dot--1" cx="44" cy="54" r="2.2" />
+    <circle class="step-scan-dot step-scan-dot--2" cx="75" cy="68" r="2.2" />
+    <circle class="step-scan-dot step-scan-dot--3" cx="47" cy="73" r="2.2" />
+
+    {/* Orange horizontal diamond scan plane near the top */}
     <path
-      d="M26 38L60 58L94 38M60 58V98"
-      stroke="var(--text-secondary)"
-      stroke-width="1.25"
-    />
-    <circle
-      cx="60"
-      cy="58"
-      r="10"
+      class="step-scan-plane"
+      d="M60 21L90 38L60 55L30 38Z"
       stroke="var(--accent)"
       stroke-width="1.4"
-      stroke-dasharray="2 2"
+      stroke-linejoin="round"
+      fill="var(--accent)"
     />
   </svg>
 )}
@@ -224,27 +239,50 @@ const { variant } = Astro.props;
     fill="none"
     aria-hidden="true"
   >
+    {/* Faint target perimeter guide */}
     <path
-      d="M60 18L88 34V66L60 82L32 66V34L60 18Z"
-      stroke="var(--text-secondary)"
-      stroke-width="1.2"
+      class="step-grid-guide"
+      d="M60 29L104 55L60 81L16 55Z"
+      stroke="var(--border)"
+      stroke-width="1"
+      stroke-dasharray="2 3"
     />
+
+    {/* Modular 2x2 isometric layout cells (slightly offset like a rough draft at rest) */}
     <path
-      d="M32 34L60 50L88 34M60 50V82"
+      class="step-grid-cell step-grid-cell--1"
+      d="M60 29L82 42L60 55L38 42Z"
       stroke="var(--text-secondary)"
-      stroke-width="1.2"
-    />
-    <path
-      d="M60 36L78 46V66L60 76L42 66V46L60 36Z"
-      stroke="var(--accent)"
-      stroke-width="1.5"
+      stroke-width="1.25"
+      stroke-linejoin="round"
       fill="var(--bg)"
-      fill-opacity="0.7"
+      fill-opacity="0.5"
     />
     <path
-      d="M42 46L60 56L78 46M60 56V76"
+      class="step-grid-cell step-grid-cell--2"
+      d="M82 42L104 55L82 68L60 55Z"
       stroke="var(--accent)"
-      stroke-width="1.5"
+      stroke-width="1.45"
+      stroke-linejoin="round"
+      fill="var(--accent)"
+    />
+    <path
+      class="step-grid-cell step-grid-cell--3"
+      d="M38 42L60 55L38 68L16 55Z"
+      stroke="var(--text-secondary)"
+      stroke-width="1.25"
+      stroke-linejoin="round"
+      fill="var(--bg)"
+      fill-opacity="0.5"
+    />
+    <path
+      class="step-grid-cell step-grid-cell--4"
+      d="M60 55L82 68L60 81L38 68Z"
+      stroke="var(--text-secondary)"
+      stroke-width="1.25"
+      stroke-linejoin="round"
+      fill="var(--bg)"
+      fill-opacity="0.5"
     />
   </svg>
 )}
@@ -256,24 +294,44 @@ const { variant } = Astro.props;
     fill="none"
     aria-hidden="true"
   >
-    <g stroke="var(--text-secondary)" stroke-width="1.2">
-      <path d="M60 12L78 22V42L60 52L42 42V22L60 12Z" />
-      <path d="M42 22L60 32L78 22M60 32V52" />
-      <path d="M42 44L60 54V74L42 84L24 74V54L42 44Z" />
-      <path d="M78 44L96 54V74L78 84L60 74V54L78 44Z" />
+    {/* Neutral base isometric block */}
+    <g
+      stroke="var(--text-secondary)"
+      stroke-width="1.25"
+      stroke-linejoin="round"
+    >
+      <path d="M38 24L55 34L38 44L21 34Z" />
+      <path d="M21 34V56L38 66V44" />
+      <path d="M55 34V56L38 66" />
     </g>
-    <path
-      d="M60 62L78 72V92L60 102L42 92V72L60 62Z"
+
+    {/* Faint dashed 30-degree alignment ticks bridging the resting gap */}
+    <g
+      class="step-join-guides"
+      stroke="var(--text-secondary)"
+      stroke-width="1"
+      stroke-dasharray="2 2"
+    >
+      <path d="M58 35.7L76 46.2" />
+      <path d="M41 67.7L59 78.2" />
+    </g>
+
+    {/* Separated orange precision block that slides along 30deg axis to lock flush */}
+    <g
+      class="step-join-block"
       stroke="var(--accent)"
-      stroke-width="1.5"
-      fill="var(--bg)"
-      fill-opacity="0.75"
-    />
-    <path
-      d="M42 72L60 82L78 72M60 82V102"
-      stroke="var(--accent)"
-      stroke-width="1.5"
-    />
+      stroke-width="1.4"
+      stroke-linejoin="round"
+    >
+      <path class="step-join-fill" d="M55 34L72 44V66L55 76L38 66V44Z" />
+      <path
+        class="step-join-tint"
+        d="M55 34L72 44V66L55 76L38 66V44Z"
+        fill="var(--accent)"
+        stroke="none"
+      />
+      <path d="M38 44L55 54L72 44M55 54V76" />
+    </g>
   </svg>
 )}
 
@@ -284,21 +342,36 @@ const { variant } = Astro.props;
     fill="none"
     aria-hidden="true"
   >
+    {/* Closed isometric diamond circuit track */}
     <path
-      d="M60 20L96 40L60 60L24 40L60 20Z"
+      class="step-loop-track"
+      d="M60 29L104 55L60 81L16 55Z"
       stroke="var(--text-secondary)"
       stroke-width="1.25"
+      stroke-linejoin="round"
     />
+
+    {/* Active orange leading segment at rest + looping signal dash on hover */}
     <path
-      d="M60 40L96 60L60 80L24 60L60 40Z"
+      class="step-loop-signal"
+      d="M60 29L104 55L60 81L16 55Z"
+      pathLength="100"
       stroke="var(--accent)"
-      stroke-width="1.5"
+      stroke-width="1.75"
+      stroke-linejoin="round"
+      stroke-linecap="round"
     />
-    <path
-      d="M60 60L96 80L60 100L24 80L60 60Z"
-      stroke="var(--border-strong)"
-      stroke-width="1.25"
+
+    {/* Four corner relay nodes */}
+    <circle class="step-loop-node step-loop-node--1" cx="60" cy="29" r="2.75" />
+    <circle
+      class="step-loop-node step-loop-node--2"
+      cx="104"
+      cy="55"
+      r="2.75"
     />
+    <circle class="step-loop-node step-loop-node--3" cx="60" cy="81" r="2.75" />
+    <circle class="step-loop-node step-loop-node--4" cx="16" cy="55" r="2.75" />
   </svg>
 )}
 
@@ -309,24 +382,56 @@ const { variant } = Astro.props;
     fill="none"
     aria-hidden="true"
   >
-    <circle
-      cx="60"
-      cy="56"
-      r="34"
-      stroke="var(--border-strong)"
+    {/* Step 1: short neutral block */}
+    <g
+      class="step-evolve-bar step-evolve-bar--1"
+      stroke="var(--text-secondary)"
+      stroke-width="1.2"
+      stroke-linejoin="round"
+    >
+      <path d="M32 58L44 65L32 72L20 65Z" fill="var(--bg)" fill-opacity="0.7" />
+      <path d="M20 65V79L32 86L44 79V65" />
+      <path d="M32 72V86" />
+    </g>
+
+    {/* Step 2: medium neutral block */}
+    <g
+      class="step-evolve-bar step-evolve-bar--2"
+      stroke="var(--text-secondary)"
+      stroke-width="1.2"
+      stroke-linejoin="round"
+    >
+      <path d="M60 46L72 53L60 60L48 53Z" fill="var(--bg)" fill-opacity="0.7" />
+      <path d="M48 53V79L60 86L72 79V53" />
+      <path d="M60 60V86" />
+    </g>
+
+    {/* Step 3: taller orange accent block */}
+    <g
+      class="step-evolve-bar step-evolve-bar--3"
+      stroke="var(--accent)"
+      stroke-width="1.4"
+      stroke-linejoin="round"
+    >
+      <path
+        class="step-evolve-accent-fill"
+        d="M88 32L100 39V79L88 86L76 79V39Z"
+        fill="var(--accent)"
+      />
+      <path d="M76 39L88 46L100 39M88 46V86" />
+    </g>
+
+    {/* Faint dashed next-iteration outline directly above the top block */}
+    <g
+      class="step-evolve-next"
+      stroke="var(--accent)"
       stroke-width="1.15"
+      stroke-linejoin="round"
       stroke-dasharray="3 3"
-    />
-    <path
-      d="M60 32L80 44V68L60 80L40 68V44L60 32Z"
-      stroke="var(--accent)"
-      stroke-width="1.5"
-    />
-    <path
-      d="M40 44L60 56L80 44M60 56V80"
-      stroke="var(--accent)"
-      stroke-width="1.5"
-    />
+    >
+      <path d="M88 18L100 25L88 32L76 25Z" />
+      <path d="M76 25V36M100 25V36M88 32V42" />
+    </g>
   </svg>
 )}
 

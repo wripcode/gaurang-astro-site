@@ -1,14 +1,16 @@
 ---
-// Behaviour: src/scripts/modules/theme-toggle.ts. aria-pressed is set by the module.
+// Behaviour: src/scripts/modules/theme-toggle.ts. Syncs label, aria-label, and aria-pressed.
 ---
 
 <button
   type="button"
   class="theme-toggle"
   data-module="theme-toggle"
-  aria-pressed="false"
-  aria-label="Light mode"
+  aria-pressed="true"
+  aria-label="Switch to dark mode"
 >
   <span class="theme-toggle-icon" aria-hidden="true"></span>
-  <span class="theme-toggle-label" aria-hidden="true">Light mode</span>
+  <span class="theme-toggle-label" data-theme-label aria-hidden="true">
+    Dark mode
+  </span>
 </button>
