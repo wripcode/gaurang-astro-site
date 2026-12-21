@@ -20,7 +20,9 @@ const {
   type = "website",
 } = Astro.props;
 
-const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.siteTitle}`;
+const fullTitle = title
+  ? `${title} — ${site.name}`
+  : `${site.name} — ${site.siteTitle}`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL(image, site.url).href;
 ---
@@ -31,8 +33,16 @@ const ogImage = new URL(image, site.url).href;
 <meta name="description" content={description} />
 <meta name="author" content={site.name} />
 <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
-<meta name="theme-color" content="#080808" media="(prefers-color-scheme: dark)" />
-<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
+<meta
+  name="theme-color"
+  content="#080808"
+  media="(prefers-color-scheme: dark)"
+/>
+<meta
+  name="theme-color"
+  content="#f4f1ea"
+  media="(prefers-color-scheme: light)"
+/>
 <link rel="canonical" href={canonical} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="sitemap" href="/sitemap-index.xml" />
@@ -51,3 +61,11 @@ const ogImage = new URL(image, site.url).href;
   href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap"
   rel="stylesheet"
 />
+<script
+  is:inline
+  async
+  type="module"
+  src="https://cdn.jsdelivr.net/npm/@kineticos/core@latest/dist/kineticos.min.js"
+  kineticos
+  ko-pixel-blast
+></script>

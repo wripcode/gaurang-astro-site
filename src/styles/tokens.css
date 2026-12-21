@@ -21,6 +21,7 @@
   --crosshair: #555555;
   --accent: #fe6a01;
   --accent-ink: #080808; /* text colour on top of --accent */
+  --bg-effect: #2e2e2e;
 
   /* type */
   --font-sans:
@@ -71,6 +72,7 @@
   --crosshair: #8d8778;
   --accent: #b84a00;
   --accent-ink: #ffffff;
+  --bg-effect: #7c7668;
 }
 
 /* Breakpoints (CSS variables cannot be used inside @media):

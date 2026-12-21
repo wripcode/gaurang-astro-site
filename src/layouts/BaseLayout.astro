@@ -46,6 +46,20 @@ const { title, description, image, noindex, type } = Astro.props;
       Skip to content
     </a>
 
+    <div class="site-bg" transition:persist="site-bg" aria-hidden="true">
+      <div
+        class="site-bg-canvas"
+        data-module="kineticos-bg"
+        ko-effect="pixel-blast"
+        ko-color="#7c7668"
+        ko-variant="square"
+        ko-pixel-size="4"
+        ko-density="1.0"
+        ko-edge-fade="0.45"
+        ko-fps="30"
+      ></div>
+    </div>
+
     <div class="page-shell">
       <div class="site-frame">
         <div transition:persist="site-header">

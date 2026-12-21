@@ -103,36 +103,46 @@ const exploreLinks = footerExplore.map((item) => ({
       data-module="back-to-top"
     >
       <svg
-        class="footer-cube-svg"
-        viewBox="0 0 140 120"
+        class="footer-ruler-svg"
+        viewBox="0 0 80 120"
         fill="none"
         aria-hidden="true"
       >
-        <g class="footer-cube-axes">
-          <path d="M70 16L70 0M114 41L132 31M26 91L8 101" />
+        <g class="footer-ruler-track">
+          {/* End-caps at 00 (y=10) and EOF (y=110) */}
+          <line x1="27" y1="10" x2="37" y2="10" />
+          <line x1="27" y1="110" x2="37" y2="110" />
+          {/* Base muted spine */}
+          <line class="footer-ruler-spine" x1="32" y1="10" x2="32" y2="110" />
+          {/* 9 evenly spaced ticks (middle tick slightly longer) */}
+          <line x1="32" y1="20" x2="36" y2="20" />
+          <line x1="32" y1="30" x2="36" y2="30" />
+          <line x1="32" y1="40" x2="36" y2="40" />
+          <line x1="32" y1="50" x2="36" y2="50" />
+          <line x1="32" y1="60" x2="39" y2="60" />
+          <line x1="32" y1="70" x2="36" y2="70" />
+          <line x1="32" y1="80" x2="36" y2="80" />
+          <line x1="32" y1="90" x2="36" y2="90" />
+          <line x1="32" y1="100" x2="36" y2="100" />
         </g>
-        <g class="footer-cube-frame">
-          <path
-            class="footer-cube-fill"
-            d="M70 16L114 41V91L70 116L26 91V41L70 16Z"
-          />
-          <path
-            class="footer-cube-wire"
-            d="M70 16L114 41V91L70 116L26 91V41L70 16Z"
-          />
-          <path class="footer-cube-wire" d="M26 41L70 66L114 41M70 66V116" />
-          <g class="footer-cube-arrow">
-            <path d="M70 84V44" />
-            <path d="M62 52L70 43L78 52" />
-          </g>
+
+        {/* Active accent trace overlay filling bottom -> top on hover */}
+        <line class="footer-ruler-trace" x1="32" y1="10" x2="32" y2="110" />
+
+        {/* Endpoint labels */}
+        <text class="footer-ruler-tag footer-ruler-tag--top" x="42" y="13">
+          00
+        </text>
+        <text class="footer-ruler-tag" x="42" y="113">
+          EOF
+        </text>
+
+        {/* Active position dot sliding from EOF (y=110) to 00 (y=10) */}
+        <g class="footer-ruler-dot-pos">
+          <circle class="footer-ruler-dot" cx="32" cy="110" r="3" />
         </g>
       </svg>
-      <span class="footer-top-label">
-        <span class="footer-top-arrow" aria-hidden="true">
-          &#8593;
-        </span>
-        <span>TOP</span>
-      </span>
+      <span class="footer-top-label">TOP</span>
     </button>
   </div>
 
