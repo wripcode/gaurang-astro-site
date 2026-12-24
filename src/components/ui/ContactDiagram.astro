@@ -1,0 +1,330 @@
+---
+/**
+ * Isometric blueprint diagrams dedicated to the Contact page sections.
+ * Uses theme CSS custom properties only for full dark & light mode parity.
+ */
+interface Props {
+  /** Which Contact diagram variant to render. */
+  variant: "contact-hub" | "contact-progression" | "contact-foundation";
+}
+
+const { variant } = Astro.props;
+---
+
+{variant === "contact-hub" && (
+  <svg
+    class="contact-diagram contact-diagram--hub"
+    viewBox="0 0 380 340"
+    fill="none"
+    aria-hidden="true"
+  >
+    {/* Subtle outer instrument frame + corner ticks */}
+    <rect
+      x="14"
+      y="14"
+      width="352"
+      height="312"
+      stroke="var(--border)"
+      stroke-width="1"
+    />
+    <path
+      d="M14 6V22M6 14H22M366 6V22M358 14H374M14 318V334M6 326H22M366 318V334M358 326H374"
+      stroke="var(--crosshair)"
+      stroke-width="1"
+    />
+
+    {/* Dashed connection pathways into the central conversation cube */}
+    <g
+      class="contact-hub-links"
+      stroke="var(--border-strong)"
+      stroke-width="1"
+      stroke-dasharray="3 3"
+    >
+      <path d="M190 92V130" />
+      <path d="M190 214V248" />
+      <path d="M104 172H144" />
+      <path d="M236 172H276" />
+    </g>
+
+    {/* Subtle accent signal pulses on hover */}
+    <g
+      class="contact-hub-pulses"
+      stroke="var(--accent)"
+      stroke-width="1.35"
+      stroke-linecap="round"
+    >
+      <path d="M190 92V130" />
+      <path d="M190 248V214" />
+      <path d="M104 172H144" />
+      <path d="M276 172H236" />
+    </g>
+
+    {/* Top node: PROBLEM */}
+    <text class="contact-hub-tag" x="190" y="34" text-anchor="middle">
+      PROBLEM
+    </text>
+    <g
+      class="contact-hub-node"
+      stroke="var(--text-secondary)"
+      stroke-width="1.15"
+      stroke-linejoin="round"
+    >
+      <path d="M190 48L212 60.5L190 73L168 60.5Z" />
+      <path d="M168 60.5V82.5L190 95L212 82.5V60.5" />
+      <path d="M190 73V95" />
+    </g>
+
+    {/* Left node: IDEAS */}
+    <text class="contact-hub-tag" x="76" y="138" text-anchor="middle">
+      IDEAS
+    </text>
+    <g
+      class="contact-hub-node"
+      stroke="var(--text-secondary)"
+      stroke-width="1.15"
+      stroke-linejoin="round"
+    >
+      <path d="M76 150L98 162.5L76 175L54 162.5Z" />
+      <path d="M54 162.5V184.5L76 197L98 184.5V162.5" />
+      <path d="M76 175V197" />
+    </g>
+
+    {/* Right node: PLANNING */}
+    <text class="contact-hub-tag" x="304" y="138" text-anchor="middle">
+      PLANNING
+    </text>
+    <g
+      class="contact-hub-node"
+      stroke="var(--text-secondary)"
+      stroke-width="1.15"
+      stroke-linejoin="round"
+    >
+      <path d="M304 150L326 162.5L304 175L282 162.5Z" />
+      <path d="M282 162.5V184.5L304 197L326 184.5V162.5" />
+      <path d="M304 175V197" />
+    </g>
+
+    {/* Bottom node: ARCHITECTURE */}
+    <g
+      class="contact-hub-node"
+      stroke="var(--text-secondary)"
+      stroke-width="1.15"
+      stroke-linejoin="round"
+    >
+      <path d="M190 250L212 262.5L190 275L168 262.5Z" />
+      <path d="M168 262.5V284.5L190 297L212 284.5V262.5" />
+      <path d="M190 275V297" />
+    </g>
+    <text class="contact-hub-tag" x="190" y="314" text-anchor="middle">
+      ARCHITECTURE
+    </text>
+
+    {/* Central platform + glowing orange conversation anchor */}
+    <g class="contact-hub-platform">
+      <path
+        d="M190 162L236 188L190 214L144 188Z"
+        stroke="var(--border-strong)"
+        stroke-width="1"
+        fill="var(--surface)"
+        fill-opacity="0.7"
+      />
+      <path
+        d="M190 168L226 188.5L190 209L154 188.5Z"
+        stroke="var(--accent)"
+        stroke-width="1"
+        stroke-opacity="0.45"
+        fill="var(--accent)"
+        fill-opacity="0.1"
+      />
+    </g>
+
+    <g
+      class="contact-hub-core"
+      stroke="var(--accent)"
+      stroke-width="1.5"
+      stroke-linejoin="round"
+    >
+      <path
+        class="contact-hub-core-fill"
+        d="M190 134L214 148V176L190 190L166 176V148Z"
+        fill="var(--bg)"
+        fill-opacity="0.9"
+      />
+      <path
+        class="contact-hub-core-tint"
+        d="M190 134L214 148V176L190 190L166 176V148Z"
+        fill="var(--accent)"
+        stroke="none"
+      />
+      <path d="M166 148L190 162L214 148M190 162V190" />
+    </g>
+  </svg>
+)}
+
+{variant === "contact-progression" && (
+  <svg
+    class="contact-diagram contact-diagram--prog"
+    viewBox="0 0 420 190"
+    fill="none"
+    aria-hidden="true"
+  >
+    {/* Dashed progression arrows */}
+    <g
+      class="contact-prog-arrows"
+      stroke="var(--text-secondary)"
+      stroke-width="1"
+      stroke-dasharray="2 3"
+    >
+      <path d="M68 122H92" />
+      <path d="M148 116H172" />
+      <path d="M234 110H260" />
+    </g>
+    <g
+      class="contact-prog-heads"
+      stroke="var(--text-secondary)"
+      stroke-width="1"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M88 119L93 122L88 125" />
+      <path d="M168 113L173 116L168 119" />
+      <path d="M256 107L261 110L256 113" />
+    </g>
+
+    {/* Stage 1: Single cube */}
+    <g
+      class="contact-prog-stage contact-prog-stage--1"
+      stroke="var(--text-secondary)"
+      stroke-width="1.15"
+      stroke-linejoin="round"
+    >
+      <path d="M40 108L58 118V138L40 148L22 138V118Z" />
+      <path d="M22 118L40 128L58 118M40 128V148" />
+    </g>
+
+    {/* Stage 2: Twin stacked cubes */}
+    <g
+      class="contact-prog-stage contact-prog-stage--2"
+      stroke="var(--text-secondary)"
+      stroke-width="1.15"
+      stroke-linejoin="round"
+    >
+      <path d="M120 96L138 106V138L120 148L102 138V106Z" />
+      <path d="M102 106L120 116L138 106M120 116V148" />
+      <path d="M102 122L120 132L138 122" stroke-opacity="0.65" />
+    </g>
+
+    {/* Stage 3: Multi-tier column */}
+    <g
+      class="contact-prog-stage contact-prog-stage--3"
+      stroke="var(--text-secondary)"
+      stroke-width="1.15"
+      stroke-linejoin="round"
+    >
+      <path d="M204 54L222 64V84L204 94L186 84V64Z" />
+      <path d="M186 64L204 74L222 64M204 74V94" />
+      <path d="M204 94V102" stroke-dasharray="2 2" opacity="0.55" />
+      <path d="M204 102L222 112V138L204 148L186 138V112Z" />
+      <path d="M186 112L204 122L222 112M204 122V148" />
+      <path d="M186 125L204 135L222 125" stroke-opacity="0.65" />
+    </g>
+
+    {/* Stage 4: Full architectural cluster + integrated accent module */}
+    <g
+      class="contact-prog-cluster"
+      stroke="var(--text-secondary)"
+      stroke-width="1.15"
+      stroke-linejoin="round"
+    >
+      {/* Back/left wing */}
+      <path
+        d="M312 68L332 79V132L312 143L292 132V79Z"
+        fill="var(--bg)"
+        fill-opacity="0.7"
+      />
+      <path d="M292 79L312 90L332 79M312 90V143" />
+      <path d="M292 105L312 116L332 105" stroke-opacity="0.55" />
+
+      {/* Top crown */}
+      <path
+        d="M332 38L352 49V80L332 91L312 80V49Z"
+        fill="var(--bg)"
+        fill-opacity="0.75"
+      />
+      <path d="M312 49L332 60L352 49M332 60V91" />
+
+      {/* Right wing */}
+      <path
+        d="M356 64L376 75V130L356 141L336 130V75Z"
+        fill="var(--bg)"
+        fill-opacity="0.7"
+      />
+      <path d="M336 75L356 86L376 75M356 86V141" />
+      <path d="M336 102L356 113L376 102" stroke-opacity="0.55" />
+
+      {/* Front lower base */}
+      <path
+        d="M334 116L354 127V152L334 163L314 152V127Z"
+        fill="var(--bg)"
+        fill-opacity="0.85"
+      />
+      <path d="M314 127L334 138L354 127M334 138V163" />
+    </g>
+
+    {/* Solid accent module nestled inside the cluster */}
+    <g
+      class="contact-prog-accent"
+      stroke="var(--accent)"
+      stroke-width="1.35"
+      stroke-linejoin="round"
+    >
+      <path
+        d="M334 76L352 86V108L334 118L316 108V86Z"
+        fill="var(--accent)"
+        fill-opacity="0.88"
+      />
+      <path
+        d="M316 86L334 96L352 86M334 96V118"
+        stroke="var(--accent-ink)"
+        stroke-opacity="0.55"
+      />
+    </g>
+  </svg>
+)}
+
+{variant === "contact-foundation" && (
+  <svg
+    class="contact-diagram contact-diagram--faq"
+    viewBox="0 0 240 190"
+    fill="none"
+    aria-hidden="true"
+  >
+    {/* Outer quiet foundation planes */}
+    <g
+      stroke="var(--border-strong)"
+      stroke-width="1"
+      stroke-linejoin="round"
+      opacity="0.75"
+    >
+      <path d="M120 96L194 136L120 176L46 136Z" />
+      <path d="M46 136V144L120 184L194 144V136" />
+      <path d="M120 108L174 137L120 166L66 137Z" opacity="0.65" />
+    </g>
+
+    {/* Floating calm wireframe cube */}
+    <g
+      stroke="var(--text-secondary)"
+      stroke-width="1.15"
+      stroke-linejoin="round"
+      opacity="0.85"
+    >
+      <path
+        d="M120 28L162 51V98L120 121L78 98V51Z"
+        fill="var(--bg)"
+        fill-opacity="0.7"
+      />
+      <path d="M78 51L120 74L162 51M120 74V121" />
+      <path d="M120 28V74M78 98L120 74L162 98" opacity="0.25" />
+    </g>
+  </svg>
+)}

@@ -1,0 +1,95 @@
+---
+/** Contact page hero band: eyebrow, headline, conversation lead, dual CTAs, and isometric hub diagram. */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import ContactDiagram from "@/components/ui/ContactDiagram.astro";
+
+interface Props {
+  /** Rail index, e.g. "00". */
+  num?: string;
+  /** Small uppercase eyebrow above the h1. */
+  eyebrow: string;
+  /** Display heading lines. */
+  titleLines: string[];
+  /** First multi-line lead paragraph. */
+  leadPrimary: string;
+  /** Supporting paragraph below primary lead. */
+  leadSecondary: string;
+  /** Primary solid button label. */
+  primaryLabel: string;
+  /** Primary solid button URL. */
+  primaryHref: string;
+  /** True if primary button opens in a new tab. */
+  primaryExternal?: boolean;
+  /** Secondary outline button label. */
+  secondaryLabel: string;
+  /** Secondary outline button target URL. */
+  secondaryHref: string;
+}
+
+const {
+  num = "00",
+  eyebrow,
+  titleLines = [],
+  leadPrimary,
+  leadSecondary,
+  primaryLabel,
+  primaryHref,
+  primaryExternal = true,
+  secondaryLabel,
+  secondaryHref,
+} = Astro.props;
+---
+
+<BlueprintRow
+  class="contact-hero"
+  num={num}
+  label="HERO"
+  tick
+  labelledby="contact-hero-heading"
+  contentClass="contact-hero-cell"
+  module="reveal"
+>
+  <div class="contact-hero-grid">
+    <div class="contact-hero-copy">
+      <p class="contact-eyebrow" data-reveal>
+        {eyebrow}
+      </p>
+
+      <h1 id="contact-hero-heading" class="hero-title" data-reveal>
+        {titleLines.map((line, idx) => (
+          <span>
+            {idx > 0 && <br />}
+            {line}
+          </span>
+        ))}
+      </h1>
+
+      <p class="hero-lead contact-hero-lead" data-reveal>
+        {leadPrimary}
+      </p>
+      <p class="hero-lead" data-reveal>
+        {leadSecondary}
+      </p>
+
+      <div class="contact-hero-actions" data-reveal>
+        <a
+          class="cta-link"
+          href={primaryHref}
+          target={primaryExternal ? "_blank" : undefined}
+          rel={primaryExternal ? "noopener noreferrer" : undefined}
+        >
+          <span>{primaryLabel}</span>
+          <span aria-hidden="true">&#8594;</span>
+        </a>
+        <a class="btn-outline" href={secondaryHref}>
+          <span>{secondaryLabel}</span>
+          <span aria-hidden="true">&#8595;</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-hero-visual" data-reveal>
+      <ContactDiagram variant="contact-hub" />
+    </div>
+  </div>
+</BlueprintRow>

@@ -1,19 +1,65 @@
 ---
+/** Contact. A page only fetches data and lists sections. No markup, no <script>, no <style>. */
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import PageIntro from "@/components/sections/shared/PageIntro.astro";
-import Methods from "@/components/sections/contact/Methods.astro";
-import EntryBody from "@/components/sections/entry/EntryBody.astro";
-import { getEntry, render } from "astro:content";
+import ContactHero from "@/components/sections/contact/ContactHero.astro";
+import ReachMethods from "@/components/sections/contact/ReachMethods.astro";
+import BeforeReachOut from "@/components/sections/contact/BeforeReachOut.astro";
+import StartConversation from "@/components/sections/contact/StartConversation.astro";
+import ContactFaq from "@/components/sections/contact/ContactFaq.astro";
+import ContactClosing from "@/components/sections/contact/ContactClosing.astro";
+import ContactFinalCta from "@/components/sections/contact/ContactFinalCta.astro";
+import { getEntry } from "astro:content";
+import {
+  beforeReachOutData,
+  contactClosingData,
+  contactFaqData,
+  contactFinalCtaData,
+  contactHeroData,
+  conversationFormData,
+  reachMethodsData,
+} from "@/data/contact";
 
 const entry = await getEntry("pages", "contact");
 if (!entry) throw new Error("Missing src/content/pages/contact.md");
-const { Content } = await render(entry);
 ---
 
 <BaseLayout title={entry.data.title} description={entry.data.description}>
-  <PageIntro label="CONTACT" title={entry.data.title} lead={entry.data.description} />
-  <Methods />
-  <EntryBody num="02" label="FAQ">
-    <Content />
-  </EntryBody>
+  <ContactHero
+    num="00"
+    eyebrow={contactHeroData.eyebrow}
+    titleLines={contactHeroData.titleLines}
+    leadPrimary={contactHeroData.leadPrimary}
+    leadSecondary={contactHeroData.leadSecondary}
+    primaryLabel={contactHeroData.primaryCta.label}
+    primaryHref={contactHeroData.primaryCta.href}
+    primaryExternal={contactHeroData.primaryCta.external}
+    secondaryLabel={contactHeroData.secondaryCta.label}
+    secondaryHref={contactHeroData.secondaryCta.href}
+  />
+  <ReachMethods num="01" items={reachMethodsData} />
+  <BeforeReachOut
+    num="02"
+    heading={beforeReachOutData.heading}
+    items={beforeReachOutData.items}
+  />
+  <StartConversation
+    num="03"
+    formHeading={conversationFormData.formHeading}
+    email={conversationFormData.email}
+    submitLabel={conversationFormData.submitLabel}
+    processHeading={conversationFormData.processHeading}
+    processSubheading={conversationFormData.processSubheading}
+    steps={conversationFormData.steps}
+  />
+  <ContactFaq num="04" items={contactFaqData} />
+  <ContactClosing
+    num="05"
+    lines={contactClosingData.lines}
+    accentLine={contactClosingData.accentLine}
+  />
+  <ContactFinalCta
+    num="06"
+    primaryCard={contactFinalCtaData[0]}
+    secondaryCard={contactFinalCtaData[1]}
+  />
 </BaseLayout>

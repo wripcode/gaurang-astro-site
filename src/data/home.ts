@@ -20,7 +20,11 @@ export type BlueprintIconName =
   | "blocks"
   | "calendar"
   | "mail"
-  | "pin";
+  | "pin"
+  | "check-square"
+  | "note"
+  | "clock"
+  | "user";
 
 export type DiagramVariant =
   | "focus-platforms"

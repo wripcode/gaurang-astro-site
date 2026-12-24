@@ -1,0 +1,60 @@
+---
+/** Ways to reach me band: three framed option cards (Call, Email, LinkedIn) with Best For bullets. */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import BlueprintIcon from "@/components/ui/BlueprintIcon.astro";
+import type { ReachMethodItem } from "@/data/contact";
+
+interface Props {
+  /** Rail index, e.g. "01". */
+  num?: string;
+  /** Three reach-out options. */
+  items: ReachMethodItem[];
+}
+
+const { num = "01", items = [] } = Astro.props;
+---
+
+<BlueprintRow
+  num={num}
+  label="WAYS TO REACH ME"
+  tick
+  ariaLabel="Ways to reach me"
+  contentClass="section-body"
+  module="reveal"
+>
+  <div class="contact-methods-grid">
+    {items.map((item) => (
+      <article class="contact-method-card" data-reveal>
+        <span class="contact-card-num">{item.num}</span>
+
+        <div class="contact-method-body">
+          <div class="contact-icon-box">
+            <BlueprintIcon name={item.icon} />
+          </div>
+
+          <div class="contact-method-detail">
+            <h2 class="contact-card-title">{item.title}</h2>
+            <span class="contact-best-label">{item.bestForLabel}</span>
+            <ul class="contact-bullet-list">
+              {item.items.map((entry) => (
+                <li class="contact-bullet-item">{entry}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div class="contact-method-foot">
+          <a
+            class="contact-card-link"
+            href={item.href}
+            target={item.external ? "_blank" : undefined}
+            rel={item.external ? "noopener noreferrer" : undefined}
+          >
+            <span>{item.ctaLabel}</span>
+            <span aria-hidden="true">&#8594;</span>
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</BlueprintRow>

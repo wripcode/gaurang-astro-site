@@ -1,0 +1,77 @@
+---
+/** Contact bottom CTA band: Book a Call or Send a Message action cards separated by OR. */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import BlueprintIcon from "@/components/ui/BlueprintIcon.astro";
+import type { ContactCtaCard } from "@/data/contact";
+
+interface Props {
+  /** Rail index, e.g. "06". */
+  num?: string;
+  /** Left highlighted CTA card. */
+  primaryCard: ContactCtaCard;
+  /** Right outline CTA card. */
+  secondaryCard: ContactCtaCard;
+}
+
+const { num = "06", primaryCard, secondaryCard } = Astro.props;
+---
+
+<BlueprintRow
+  num={num}
+  label="LET'S TALK"
+  ariaLabel="Choose how to start a conversation"
+  contentClass="section-body"
+  module="reveal"
+>
+  <div class="contact-final-grid" data-reveal>
+    <a
+      class:list={[
+        "contact-final-card",
+        primaryCard.accent && "contact-final-card--accent",
+      ]}
+      href={primaryCard.href}
+      target={primaryCard.external ? "_blank" : undefined}
+      rel={primaryCard.external ? "noopener noreferrer" : undefined}
+    >
+      <div class="contact-final-meta">
+        <div class="contact-icon-box">
+          <BlueprintIcon name={primaryCard.icon} />
+        </div>
+        <div>
+          <span class="contact-card-title">{primaryCard.title}</span>
+          <p class="contact-final-note">{primaryCard.note}</p>
+        </div>
+      </div>
+      <span class="contact-final-arrow" aria-hidden="true">
+        &#8594;
+      </span>
+    </a>
+
+    <div class="contact-final-or" aria-hidden="true">
+      <span>OR</span>
+    </div>
+
+    <a
+      class:list={[
+        "contact-final-card",
+        secondaryCard.accent && "contact-final-card--accent",
+      ]}
+      href={secondaryCard.href}
+      target={secondaryCard.external ? "_blank" : undefined}
+      rel={secondaryCard.external ? "noopener noreferrer" : undefined}
+    >
+      <div class="contact-final-meta">
+        <div class="contact-icon-box">
+          <BlueprintIcon name={secondaryCard.icon} />
+        </div>
+        <div>
+          <span class="contact-card-title">{secondaryCard.title}</span>
+          <p class="contact-final-note">{secondaryCard.note}</p>
+        </div>
+      </div>
+      <span class="contact-final-arrow" aria-hidden="true">
+        &#8594;
+      </span>
+    </a>
+  </div>
+</BlueprintRow>

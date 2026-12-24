@@ -1,0 +1,38 @@
+---
+/** Contact closing quote band: centered architectural reflection with subtle crosshair markers. */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+
+interface Props {
+  /** Rail index, e.g. "05". */
+  num?: string;
+  /** Neutral reflection lines above the accent closing line. */
+  lines: string[];
+  /** Highlighted closing line. */
+  accentLine: string;
+}
+
+const { num = "05", lines = [], accentLine } = Astro.props;
+---
+
+<BlueprintRow
+  num={num}
+  label="CLOSING"
+  ariaLabel="Closing thought"
+  contentClass="section-body"
+  module="reveal"
+>
+  <div class="contact-closing-wrap" data-reveal>
+    <span class="contact-closing-mark" aria-hidden="true">
+      +
+    </span>
+    <p class="contact-closing-quote">
+      {lines.map((line) => (
+        <span class="contact-closing-line">{line}</span>
+      ))}
+      <span class="contact-closing-accent">{accentLine}</span>
+    </p>
+    <span class="contact-closing-mark" aria-hidden="true">
+      +
+    </span>
+  </div>
+</BlueprintRow>

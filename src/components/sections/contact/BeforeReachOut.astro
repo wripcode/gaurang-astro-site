@@ -1,0 +1,53 @@
+---
+/** Before you reach out band: 4 reassuring checklist items paired with isometric progression diagram. */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import BlueprintIcon from "@/components/ui/BlueprintIcon.astro";
+import ContactDiagram from "@/components/ui/ContactDiagram.astro";
+import type { BeforeReachOutItem } from "@/data/contact";
+
+interface Props {
+  /** Rail index, e.g. "02". */
+  num?: string;
+  /** Checklist panel heading. */
+  heading: string;
+  /** Four reassuring checklist items. */
+  items: BeforeReachOutItem[];
+}
+
+const { num = "02", heading, items = [] } = Astro.props;
+---
+
+<BlueprintRow
+  num={num}
+  label="BEFORE YOU REACH OUT"
+  tick
+  labelledby="before-reach-out-heading"
+  contentClass="section-body"
+  module="reveal"
+>
+  <div class="contact-before-panel" data-reveal>
+    <div class="contact-before-list-col">
+      <h2 id="before-reach-out-heading" class="contact-panel-heading">
+        {heading}
+      </h2>
+
+      <ul class="contact-checklist">
+        {items.map((item) => (
+          <li class="contact-check-row">
+            <span class="contact-check-icon" aria-hidden="true">
+              <BlueprintIcon name="check-square" />
+            </span>
+            <div class="contact-check-copy">
+              <p class="contact-check-title">{item.title}</p>
+              <p class="contact-check-note">{item.note}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="contact-before-diagram-col">
+      <ContactDiagram variant="contact-progression" />
+    </div>
+  </div>
+</BlueprintRow>

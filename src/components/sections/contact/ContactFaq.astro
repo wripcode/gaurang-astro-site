@@ -1,0 +1,47 @@
+---
+/** Contact FAQ band: native accessible accordion questions paired with subtle wireframe diagram. */
+import BlueprintRow from "@/components/blueprint/BlueprintRow.astro";
+import ContactDiagram from "@/components/ui/ContactDiagram.astro";
+import type { ContactFaqItem } from "@/data/contact";
+
+interface Props {
+  /** Rail index, e.g. "04". */
+  num?: string;
+  /** List of FAQ items. */
+  items: ContactFaqItem[];
+}
+
+const { num = "04", items = [] } = Astro.props;
+---
+
+<BlueprintRow
+  num={num}
+  label="FAQ"
+  tick
+  ariaLabel="Frequently asked questions"
+  contentClass="section-body"
+  module="reveal"
+>
+  <div class="contact-faq-panel" data-reveal>
+    <div class="contact-faq-list">
+      {items.map((item) => (
+        <details class="contact-faq-item">
+          <summary class="contact-faq-trigger">
+            <span class="contact-faq-plus" aria-hidden="true">
+              +
+            </span>
+            <span class="contact-faq-question">{item.question}</span>
+            <span class="contact-faq-corner" aria-hidden="true">
+              &#8599;
+            </span>
+          </summary>
+          <p class="contact-faq-answer">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+
+    <div class="contact-faq-diagram-col">
+      <ContactDiagram variant="contact-foundation" />
+    </div>
+  </div>
+</BlueprintRow>

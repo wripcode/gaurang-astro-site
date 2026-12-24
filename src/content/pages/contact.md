@@ -1,10 +1,4 @@
 ---
 title: "Contact"
-description: "Placeholder contact description."
+description: "Every good project starts with a conversation. Schedule a call or send a message about your product, platform, or engineering challenges."
 ---
-
-## Frequently asked
-
-**Question one?** Placeholder answer.
-
-**Question two?** Placeholder answer.
