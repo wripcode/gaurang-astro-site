@@ -143,3 +143,14 @@ pnpm format
 ```
 
 **Do not upgrade TypeScript to 7** until `astro check` supports it. It fails with "does not currently support TypeScript 7.0".
+
+---
+
+## 7. Git & Release Workflow
+
+1. **Always work on `dev`.** Do all implementation, styling, and experiments on the `dev` branch. Never commit or push feature work directly to `main`.
+2. **Only commit/push when asked.** While iterating (`pnpm dev` at `http://localhost:4321`), keep changes on the working tree or on `dev` for review; only push to `origin/dev` when the user asks, and only merge/push to `main` after explicit approval.
+3. **Syncing `main`:** When approved, fast-forward/merge `dev` into `main`, push `origin/main`, and switch back to `dev`.
+4. **Pre-commit verification:** Before every commit, inspect `git status -s` and `git diff`, format touched files (`pnpm format` or targeted `prettier --write`), and verify `pnpm check` (0 errors) and `pnpm build` succeed.
+5. **Commit messages:** Write clear, imperative, single-line summaries describing the actual change (e.g., `Add Contact page with inquiry workflow`, `Refine hero spacing and light theme`). No vague `"wip"`/`"fix"` messages, no `--no-verify`, and no force-pushes.
+6. **Respect local edits:** Never revert or overwrite the user's uncommitted edits without explicit instruction; inspect `git diff` if unexpected modified files appear before staging.
